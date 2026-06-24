@@ -6,13 +6,13 @@
     <title>Lab 5: Giao tiếp & Điều khiển Thiết bị qua Telegram Bot API</title>
     <style>
         :root {
-            --primary: #1e3d59;
+            --primary: #0f3d6b; /* Xanh Phenikaa */
             --secondary: #ff6e40;
-            --bg-body: #f5f7fa;
+            --bg-body: #f4f6f9;
             --bg-card: #ffffff;
-            --text-main: #333333;
-            --text-light: #666666;
-            --border: #e1e4e8;
+            --text-main: #2c3e50;
+            --text-light: #596a7b;
+            --border: #dce1e6;
             --note-bg: #e1f5fe;
             --note-border: #03a9f4;
             --warning-bg: #fff3e0;
@@ -42,8 +42,22 @@
             margin: 0 auto;
             background: var(--bg-card);
             padding: 40px;
-            border-radius: 8px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+        }
+
+        .header-section {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .uni-title {
+            font-size: 1.1em;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+            font-weight: 600;
         }
 
         h1, h2, h3, h4 {
@@ -53,50 +67,56 @@
 
         h1 {
             font-size: 2.2em;
-            border-bottom: 2px solid var(--primary);
-            padding-bottom: 10px;
-            margin-top: 0;
+            border-bottom: 3px solid var(--primary);
+            padding-bottom: 15px;
+            margin-top: 10px;
         }
 
         h2 {
-            font-size: 1.5em;
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 5px;
+            font-size: 1.6em;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 8px;
             margin-top: 40px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
 
         .meta-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
             gap: 15px;
-            background: var(--primary);
+            background: linear-gradient(135deg, var(--primary), #1a5c9e);
             color: white;
             padding: 20px;
-            border-radius: 6px;
+            border-radius: 8px;
             margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
         }
 
         .meta-item strong {
             display: block;
-            font-size: 0.9em;
+            font-size: 0.85em;
             color: #bbdefb;
             text-transform: uppercase;
             letter-spacing: 0.5px;
+            margin-bottom: 5px;
         }
 
         .section-card {
             background: #fff;
             border: 1px solid var(--border);
             border-left: 5px solid var(--primary);
-            padding: 20px;
+            padding: 25px;
             margin-bottom: 20px;
-            border-radius: 4px;
+            border-radius: 6px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
         }
 
         .callout {
             padding: 15px 20px;
             margin: 20px 0;
-            border-radius: 4px;
+            border-radius: 6px;
             border-left: 5px solid;
         }
 
@@ -109,130 +129,219 @@
         .callout-title {
             font-weight: bold;
             margin-bottom: 8px;
-            display: block;
+            display: flex;
+            align-items: center;
+            gap: 8px;
             text-transform: uppercase;
-            font-size: 0.9em;
+            font-size: 0.95em;
         }
-
-        .note-box .callout-title { color: #0277bd; }
-        .warning-box .callout-title { color: #e65100; }
-        .mentor-box .callout-title { color: #6a1b9a; }
-        .student-box .callout-title { color: #2e7d32; }
-        .danger-box .callout-title { color: #c62828; }
 
         table {
             width: 100%;
             border-collapse: collapse;
             margin: 20px 0;
             font-size: 0.95em;
+            background: white;
         }
 
         th, td {
             border: 1px solid var(--border);
-            padding: 12px 15px;
+            padding: 15px;
             text-align: left;
         }
 
         th {
-            background-color: #f1f3f5;
+            background-color: #f8f9fa;
             color: var(--primary);
-            font-weight: bold;
+            font-weight: 600;
         }
 
         pre {
-            background: #2d2d2d;
-            color: #ccc;
-            padding: 15px;
-            border-radius: 6px;
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 20px;
+            border-radius: 8px;
             overflow-x: auto;
             font-family: 'Consolas', 'Courier New', monospace;
-            font-size: 0.9em;
+            font-size: 0.95em;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.5);
         }
 
         code {
             font-family: 'Consolas', 'Courier New', monospace;
             background: #f1f3f5;
             color: #d63384;
-            padding: 2px 5px;
-            border-radius: 3px;
+            padding: 3px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
         }
-
+        
         .placeholder {
-            color: var(--placeholder-color);
+            color: #ff5252;
             font-weight: bold;
-            background: rgba(211, 47, 47, 0.1);
+            background: rgba(255, 82, 82, 0.1);
             padding: 2px 4px;
             border-radius: 3px;
         }
 
-        pre code {
-            background: none;
-            color: inherit;
-            padding: 0;
-        }
+        pre code { background: none; color: inherit; padding: 0; }
 
         kbd {
             background-color: var(--keyboard-bg);
             border: 1px solid var(--keyboard-border);
-            border-radius: 3px;
-            box-shadow: 0 1px 1px rgba(0,0,0,0.2);
+            border-radius: 4px;
+            box-shadow: 0 2px 0 rgba(0,0,0,0.2);
             color: #333;
             display: inline-block;
             font-family: sans-serif;
             font-size: 0.85em;
             font-weight: 700;
-            line-height: 1;
-            padding: 2px 5px;
-            white-space: nowrap;
+            padding: 3px 8px;
+            margin: 0 2px;
         }
-
-        ul, ol { padding-left: 25px; }
-        li { margin-bottom: 8px; }
 
         .toc {
             background: #f8f9fa;
             border: 1px solid var(--border);
-            padding: 20px;
-            border-radius: 6px;
+            padding: 25px;
+            border-radius: 8px;
             margin-bottom: 30px;
         }
-        .toc ul { list-style-type: none; padding-left: 0; }
-        .toc li { margin-bottom: 5px; }
-        .toc a { color: var(--primary); text-decoration: none; }
-        .toc a:hover { text-decoration: underline; }
+        .toc strong { font-size: 1.2em; color: var(--primary); display: block; margin-bottom: 15px; }
+        .toc ul { list-style-type: none; padding-left: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px; }
+        .toc li::before { content: "🔹"; margin-right: 8px; font-size: 0.8em; }
+        .toc a { color: var(--text-main); text-decoration: none; font-weight: 500; transition: color 0.2s; }
+        .toc a:hover { color: var(--primary); text-decoration: underline; }
 
         .step-number {
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             background: var(--primary);
             color: white;
-            width: 24px;
-            height: 24px;
-            text-align: center;
+            width: 28px;
+            height: 28px;
             border-radius: 50%;
-            line-height: 24px;
             margin-right: 10px;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+
+        /* --- STYLES CHO SƠ ĐỒ KHỐI (DIAGRAMS) --- */
+        .diagram-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            background: #f8fcfd;
+            padding: 25px;
+            border-radius: 8px;
+            border: 1px dashed var(--note-border);
+            margin: 20px 0;
+        }
+
+        .diagram-box {
+            background: white;
+            border: 2px solid var(--primary);
+            padding: 15px 20px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            color: var(--primary);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            min-width: 140px;
+            flex: 1;
+        }
+
+        .diagram-box span {
+            display: block;
+            font-size: 0.8em;
+            color: var(--text-light);
+            font-weight: normal;
+            margin-top: 8px;
+            border-top: 1px solid #eee;
+            padding-top: 8px;
+        }
+
+        .diagram-arrow {
+            color: var(--secondary);
+            font-size: 24px;
             font-weight: bold;
         }
 
-        .checklist-item {
-            display: flex;
-            align-items: flex-start;
+        .inline-arrow {
+            color: var(--secondary);
+            font-weight: bold;
+            display: inline-block;
+            margin: 0 5px;
+            transform: scale(1.1);
+        }
+
+        /* --- STYLES CHO GIAO DIỆN TƯƠNG TÁC (DETAILS/SUMMARY) --- */
+        details.interactive-qa {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 6px;
             margin-bottom: 10px;
+            overflow: hidden;
         }
-        .checklist-item input[type="checkbox"] {
-            margin-top: 5px;
-            margin-right: 10px;
-            transform: scale(1.2);
+
+        details.interactive-qa summary {
+            background: #f1f5f9;
+            padding: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
+
+        details.interactive-qa summary::-webkit-details-marker { display: none; }
+        details.interactive-qa summary::after {
+            content: "▼";
+            color: var(--primary);
+            font-size: 0.8em;
+            transition: transform 0.3s ease;
+        }
+        details.interactive-qa[open] summary::after { transform: rotate(180deg); }
         
-        .hl-yellow { background-color: rgba(255, 235, 59, 0.3); padding: 2px; }
+        .qa-hint {
+            padding: 15px;
+            background: #fff;
+            border-top: 1px solid var(--border);
+            color: var(--text-light);
+            font-size: 0.95em;
+        }
+
+        /* --- FOOTER BẢN QUYỀN --- */
+        .footer {
+            margin-top: 50px;
+            padding: 30px;
+            text-align: center;
+            background: var(--primary);
+            color: white;
+            border-radius: 8px;
+            font-size: 0.95em;
+            line-height: 1.8;
+        }
+        .footer p { margin: 5px 0; }
+        .footer .highlight { color: #ffeb3b; font-weight: bold; }
+        
+        .hl-yellow { background-color: rgba(255, 235, 59, 0.4); padding: 2px 4px; border-radius: 3px;}
     </style>
 </head>
 <body>
 
 <div class="container">
     <!-- 1. HEADER TÀI LIỆU -->
-    <h1>TÀI LIỆU HƯỚNG DẪN THỰC HÀNH MENTOR-GUIDED</h1>
+    <div class="header-section">
+        <div class="uni-title">Trường Kỹ Thuật Phenikaa - Đại Học Phenikaa</div>
+        <div class="uni-title" style="font-size: 0.9em; color: var(--secondary);">Khoa Điện - Điện Tử</div>
+        <h1>TÀI LIỆU HƯỚNG DẪN THỰC HÀNH MENTOR-GUIDED</h1>
+    </div>
+
     <div class="meta-grid">
         <div class="meta-item">
             <strong>Tên bài Lab</strong>
@@ -244,7 +353,7 @@
         </div>
         <div class="meta-item">
             <strong>Nhóm kỹ năng chính</strong>
-            HTTPS/SSL, REST API, JSON Parsing, Polling Mechanism, Command Logic
+            HTTPS/TLS, JSON Parsing, Polling Mechanism, Command Logic, Chat ID
         </div>
         <div class="meta-item">
             <strong>Mức độ / Vị trí</strong>
@@ -252,73 +361,71 @@
         </div>
     </div>
 
-    <!-- MỤC LỤC -->
+    <!-- MỤC LỤC TƯƠNG TÁC -->
     <div class="toc">
-        <strong>Mục Lục Nhanh:</strong>
+        <strong>📑 Nội dung bài học (Mục lục nhanh):</strong>
         <ul>
             <li><a href="#tong-quan">2. Tổng quan Lab</a></li>
-            <li><a href="#ban-chat">3. Bản chất Học thuật: Đập vỡ Ảo giác "Kết nối Trực tiếp"</a></li>
+            <li><a href="#ban-chat">3. Bản chất Học thuật: Sự thật về "Kết nối Trực tiếp"</a></li>
             <li><a href="#muc-tieu">4. Mục tiêu giảng dạy / học tập</a></li>
-            <li><a href="#kien-thuc">5. Kiến thức nền (JSON, HTTPS & NTP Time Sync)</a></li>
+            <li><a href="#kien-thuc">5. Kiến thức nền (JSON, HTTPS & NTP)</a></li>
             <li><a href="#chuan-bi">6. Chuẩn bị trước giờ Lab (LƯU Ý THƯ VIỆN)</a></li>
-            <li><a href="#phan-tich-ht">7. Phân tích Kiến trúc Hệ thống & Luồng Dữ liệu</a></li>
-            <li><a href="#ket-noi">8. Phân tích Sơ đồ phần cứng</a></li>
-            <li><a href="#tham-so">9. Các tham số Định danh (Chìa khóa & Ổ khóa)</a></li>
+            <li><a href="#phan-tich-ht">7. Sơ đồ Kiến trúc & Luồng Dữ liệu</a></li>
+            <li><a href="#ket-noi">8. Sơ đồ Đấu nối Phần cứng</a></li>
+            <li><a href="#tham-so">9. Các tham số Định danh (Bảo mật Cao)</a></li>
             <li><a href="#quy-trinh">10. Quy trình Thực hành Từng bước</a></li>
-            <li><a href="#hoi-dap">11. ⚠️ BẮT BUỘC: VƯỢT ẢI CÂU HỎI TRƯỚC KHI XEM CODE</a></li>
-            <li><a href="#canh-bao-code">12. CHỐNG HỌC VẸT: Bẫy Phiên Bản & Lỗ Hổng Bảo Mật</a></li>
-            <li><a href="#phan-tich-code">13. Phân tích Mã nguồn Chuẩn học thuật (Fail-safe Code)</a></li>
+            <li><a href="#hoi-dap">11. ⚠️ Trạm Kiểm Tra Kiến Thức (Q&A)</a></li>
+            <li><a href="#canh-bao-code">12. Chống học vẹt: Phiên bản & Lỗ hổng Bảo mật</a></li>
+            <li><a href="#phan-tich-code">13. Phân tích Mã nguồn C++ (Fail-safe Code)</a></li>
             <li><a href="#checklist">14. Checklist Nghiệm thu Mạng & Mạch</a></li>
             <li><a href="#debug">15. Debug và Xử lý sự cố Cấp cao</a></li>
             <li><a href="#danh-gia">16. Tự đánh giá & Mini Task Mở rộng</a></li>
-            <li><a href="#mentor">17. Ghi chú Mentoring cho Giảng viên</a></li>
+            <li><a href="#mentor">17. Lời nhắn nhủ từ Mentor trước giờ thực chiến</a></li>
         </ul>
     </div>
 
     <!-- 2. TỔNG QUAN LAB -->
-    <h2 id="tong-quan">2. Tổng quan Lab</h2>
+    <h2 id="tong-quan">🔍 2. Tổng quan Lab</h2>
     <div class="section-card">
-        <p><strong>Tên chuẩn hóa:</strong> Thiết lập Kênh Giao tiếp Bảo mật (HTTPS) giữa Vi điều khiển ESP8266 và Dịch vụ Nhắn tin bên thứ ba (Telegram REST API).</p>
-        <p><strong>Chủ đề kỹ thuật chính:</strong> Giao thức HTTPS (WiFiClientSecure), Đồng bộ thời gian thực (NTP Server) để Thẩm định Chứng chỉ Số (SSL/TLS Certificate), Phân tích cú pháp chuỗi lệnh (Command Parsing), Kỹ thuật Long-Polling API, Bóc tách dữ liệu JSON.</p>
+        <p><strong>Tên chuẩn hóa:</strong> Thiết lập Kênh Giao tiếp Bảo mật (HTTPS) giữa Vi điều khiển ESP8266 và Dịch vụ Nhắn tin bên thứ ba (Telegram API).</p>
+        <p><strong>Chủ đề kỹ thuật chính:</strong> Giao thức HTTPS (WiFiClientSecure), Đồng bộ thời gian thực (NTP Server) để Thẩm định Chứng chỉ Số (TLS Certificate), Phân tích cú pháp chuỗi lệnh (Command Parsing), Cơ chế Thăm dò (Polling), và Bóc tách dữ liệu JSON.</p>
         <p><strong>Vị trí trong hệ thống:</strong> <strong>Tầng 5 (Điều khiển/Giám sát qua Dịch vụ Chatbot bên ngoài)</strong>.</p>
         <ul>
-            <li><strong>Kế thừa:</strong> Tận dụng cụm phần cứng cơ bản (DHT11, LED) đã kiểm chứng ở Lab 2. Kế thừa tư duy định thời <code>millis()</code> (Non-blocking) từ Lab 3 và 4 để đảm bảo vi xử lý không bị treo cứng trong lúc liên tục "hỏi thăm" tin nhắn từ Server.</li>
-            <li><strong>Chuẩn bị cho tương lai:</strong> Ở các Lab trước, bạn dùng thư viện "đóng gói sẵn" (Blynk, PubSubClient). Đây là lần đầu tiên bạn điều khiển mạch giao tiếp trực tiếp bằng chuẩn văn bản thô phổ quát của Web (JSON) và giao thức mã hóa bảo mật (HTTPS). Kiến thức này là bước đệm cốt lõi để bạn hiểu cách xây dựng HTTP Server nội bộ ở Lab 6 và cách tương tác NoSQL Database (Firebase) ở Lab 7.</li>
+            <li><strong>Kế thừa:</strong> Tận dụng cụm phần cứng cơ bản (DHT11, LED) đã cắm ở Lab 2. Kế thừa tư duy định thời <code>millis()</code> (Non-blocking) từ Lab 3 và 4 để đảm bảo vi xử lý không bị treo cứng trong lúc liên tục "hỏi thăm" tin nhắn từ Server.</li>
+            <li><strong>Chuẩn bị cho tương lai:</strong> Ở các Lab trước, bạn dùng thư viện "đóng gói sẵn" của hãng (như Blynk). Đây là lần đầu tiên bạn điều khiển mạch bằng cách tương tác với dữ liệu văn bản phổ quát (JSON) qua một kênh bảo mật (HTTPS). Kiến thức này là bước đệm cốt lõi để xây dựng HTTP Server nội bộ ở Lab 6 và giao tiếp cơ sở dữ liệu Firebase ở Lab 7.</li>
         </ul>
     </div>
 
     <!-- 3. BẢN CHẤT CỦA BÀI LAB -->
-    <h2 id="ban-chat">3. Bản chất Học thuật: Đập vỡ Ảo giác "Kết nối Trực tiếp"</h2>
+    <h2 id="ban-chat">💡 3. Bản chất Học thuật: Đập vỡ Ảo giác "Kết nối Trực tiếp"</h2>
     <div class="note-box callout">
-        <span class="callout-title">Bạn đang Tương tác với một Cỗ Máy (API), không phải Con Người!</span>
-        <p>Sinh viên thường lầm tưởng App Điện thoại đang nhắn tin "trực tiếp" cho bo mạch ESP8266. Sai hoàn toàn! Trong Lab này, Vi điều khiển của bạn <strong>KHÔNG HỀ</strong> kết nối ngang hàng (P2P) với Điện thoại. Cả hai đều đóng vai trò là Client thấp bé, kết nối tới <strong>Máy chủ Đám mây khổng lồ của Telegram (api.telegram.org)</strong>.</p>
+        <span class="callout-title">Điện thoại KHÔNG nói chuyện trực tiếp với ESP8266!</span>
+        <p>Sinh viên thường lầm tưởng App Điện thoại đang nhắn tin "thẳng" cho bo mạch trên bàn. Thực tế, Vi điều khiển của bạn <strong>KHÔNG HỀ</strong> kết nối ngang hàng (P2P) với Điện thoại. Cả hai thiết bị đều đóng vai trò là Client, kết nối tới <strong>Máy chủ Đám mây khổng lồ của Telegram (api.telegram.org)</strong>.</p>
         <ol>
-            <li><strong>Tại sao lại dùng cơ chế Thăm dò (Polling) mà không phải Đẩy (Webhook)?</strong> Máy chủ Telegram dư sức tự động ném tin nhắn xuống thiết bị ngay lập tức (gọi là Webhook). Tuy nhiên, bo mạch ESP8266 của bạn nằm nấp sau lưng cục Router WiFi ở nhà (Mạng NAT ẩn/Firewall), không có IP tĩnh công cộng nên máy chủ Telegram <em>không thể tìm thấy đường để chủ động gửi tin vào</em>. Do đó, NodeMCU bắt buộc phải dùng cơ chế <strong>Polling (Thăm dò ngược)</strong>: Cứ mỗi 1 giây, mạch lại chủ động gửi một Request HTTPS lên Server để hỏi: <em>"Này Telegram, có ai nhắn gì vào hộp thư của con Bot tôi quản lý không?"</em>. Nếu có, Server mới có cơ hội trả tin nhắn về qua kết nối đó.</li>
-            <li><strong>Bảo mật Kép (Bot Token & Chat ID):</strong> 
-                <br>👉 <strong>Bot Token:</strong> Đóng vai trò là Giấy thông hành (Authentication). Nó chứng minh với Server Telegram rằng mạch ESP8266 này có quyền rút dữ liệu từ hộp thư của con Bot mang tên đó.
-                <br>👉 <strong>Chat ID:</strong> Đóng vai trò là Danh sách Trắng (Authorization). Bất kỳ ai trên thế giới nếu tìm thấy Username con Bot của bạn đều có thể chat với nó. Mạch ESP8266 phải có nhiệm vụ bóc tách ID của người vừa gửi tin, <em>so khớp xem có trùng với ID của "Ông Chủ" không</em>. Nếu trùng khớp thì mới được phép cấp điện bật đèn.</li>
-            <li><strong>Tại sao phải có Đồng bộ Giờ (NTP)?</strong> Telegram nghiêm cấm giao tiếp bằng HTTP thô sơ, bắt buộc dùng HTTPS (có mã hóa SSL/TLS). Để thiết lập kênh HTTPS, NodeMCU cần kiểm tra "Hạn sử dụng" của Chứng chỉ Số (Certificate) cấp bởi Máy chủ. Vì ESP8266 không có pin CMOS lưu thời gian, mỗi khi rút cáp điện nó sẽ reset đồng hồ về năm 1970. Nếu mang năm 1970 đi kiểm tra một Chứng chỉ được cấp năm 2024, mạch sẽ báo lỗi "Certificate Expired" và từ chối kết nối. Do đó, <strong>Bắt buộc phải đồng bộ giờ chuẩn quốc tế (NTP Server)</strong> trước khi gọi API Telegram.</li>
+            <li><strong>Cơ chế Thăm dò (Polling) vs Webhook:</strong> Máy chủ Telegram dư sức ném tin nhắn chủ động xuống thiết bị (Webhook). Tuy nhiên, mạch ESP8266 của bạn nằm nấp sau cục Router WiFi (Mạng NAT/Firewall), không có IP tĩnh công cộng nên máy chủ Telegram <em>không thể tìm thấy đường vào</em>. Do đó, NodeMCU bắt buộc phải dùng cơ chế <strong>Polling (Thăm dò ngược)</strong>: Cứ mỗi 1 giây, mạch lại chủ động gửi một Request HTTPS lên Server để hỏi: <em>"Có ai nhắn gì vào hộp thư Bot của tôi không?"</em>. Nếu có, Server mới trả tin nhắn về qua kết nối đó.</li>
+            <li><strong>Đóng gói API (API Wrapper):</strong> Đừng nhầm lẫn hệ thống này với một REST API thuần túy do bạn tự thiết kế. Chúng ta đang sử dụng thư viện <code>UniversalTelegramBot</code>. Thư viện này làm nhiệm vụ <strong>trừu tượng hóa (đóng gói)</strong> các cấu trúc HTTPS Requests phức tạp thành các hàm C++ đơn giản để giao tiếp với hệ thống Telegram Bot API.</li>
+            <li><strong>Tại sao phải có Đồng bộ Giờ (NTP)?</strong> Telegram nghiêm cấm giao tiếp HTTP thô, bắt buộc dùng HTTPS (mã hóa SSL/TLS). Để thiết lập kênh HTTPS, NodeMCU cần kiểm tra "Hạn sử dụng" Chứng chỉ (Certificate) của Server Telegram. Vì ESP8266 không có pin CMOS, rút điện là thời gian reset về năm 1970. Nếu mang năm 1970 đi kiểm tra một Chứng chỉ cấp năm 2024, mạch sẽ báo lỗi "Certificate Expired" và từ chối kết nối. Do đó, <strong>Bắt buộc phải đồng bộ giờ chuẩn quốc tế (NTP Server)</strong> trước khi gọi API Telegram.</li>
         </ol>
     </div>
 
     <!-- 4. MỤC TIÊU GIẢNG DẠY / HỌC TẬP -->
-    <h2 id="muc-tieu">4. Mục tiêu giảng dạy / học tập</h2>
+    <h2 id="muc-tieu">🎯 4. Mục tiêu học tập</h2>
     <div class="section-card">
-        <p>Sau khi hoàn thành Lab 5, sinh viên phải <strong>CHỨNG MINH ĐƯỢC</strong> các năng lực:</p>
+        <p>Sau khi hoàn thành Lab 5, sinh viên cần <strong>CHỨNG MINH ĐƯỢC</strong> các năng lực:</p>
         <ol>
-            <li><strong>Thao tác Hệ thống:</strong> Sử dụng thành thạo các công cụ quản trị nội bộ của Telegram (BotFather, IDBot) để đăng ký dịch vụ và trích xuất cặp khóa định danh (Token, Chat ID).</li>
-            <li><strong>Giải thích Chuỗi Nhân quả:</strong> Hiểu và trình bày được chuỗi hệ lụy: Mất điện -> Mất giờ hệ thống -> Sai lệch kiểm định chứng chỉ SSL -> Không thể thiết lập kênh HTTPS API.</li>
-            <li><strong>Xây dựng Thuật toán Phân tích:</strong> Lập trình thành công bộ Phân tích Cú pháp Lệnh (Command Parsing), biết cách dùng chuỗi `if-else if` rẽ nhánh logic điều khiển thiết bị vật lý dựa trên các lệnh văn bản thô (VD: <code>/led_on</code>, <code>/readings</code>).</li>
-            <li><strong>Xử lý Dữ liệu JSON cục bộ:</strong> Hiểu rõ bản chất của việc bóc tách (Parsing) dữ liệu JSON phức tạp, nhiều tầng lớp từ một REST API thông qua bộ thư viện `ArduinoJson`.</li>
-            <li><strong>Triển khai An ninh mạng:</strong> Thiết lập thành công cơ chế bảo vệ phần cứng chống điều khiển trái phép bằng cách xây dựng bộ lọc Định danh Người dùng (Chat ID Whitelisting).</li>
+            <li><strong>Thao tác Hệ thống:</strong> Sử dụng các công cụ nội bộ của Telegram (BotFather, IDBot) để đăng ký dịch vụ và trích xuất cặp khóa định danh (Bot Token, Chat ID).</li>
+            <li><strong>Giải thích Chuỗi Nhân quả:</strong> Hiểu được hệ lụy: Mất điện <span class="inline-arrow">➔</span> Mất giờ hệ thống <span class="inline-arrow">➔</span> Sai lệch kiểm định chứng chỉ SSL <span class="inline-arrow">➔</span> Không thể thiết lập kênh HTTPS.</li>
+            <li><strong>Xây dựng Thuật toán Phân tích:</strong> Lập trình thành công bộ Phân tích Cú pháp Lệnh (Command Parsing), dùng chuỗi `if-else if` rẽ nhánh logic điều khiển vật lý (VD: <code>/led_on</code>, <code>/readings</code>).</li>
+            <li><strong>Xử lý Dữ liệu JSON cục bộ:</strong> Hiểu vai trò của việc bóc tách dữ liệu JSON thông qua thư viện `ArduinoJson` để lấy đúng thông tin người gửi và nội dung tin nhắn.</li>
+            <li><strong>Triển khai An ninh mạng:</strong> Thiết lập cơ chế bảo vệ phần cứng chống điều khiển trái phép bằng bộ lọc Định danh Người dùng (Chat ID Whitelisting).</li>
         </ol>
     </div>
 
-    <!-- 5. KIẾN THỨC NỀN SINH VIÊN CẦN CÓ -->
-    <h2 id="kien-thuc">5. Kiến thức nền sinh viên cần hiểu rõ</h2>
+    <!-- 5. KIẾN THỨC NỀN -->
+    <h2 id="kien-thuc">📚 5. Kiến thức nền tảng (JSON, HTTPS & NTP)</h2>
     <div class="section-card">
         <ul>
-            <li><strong>Cấu trúc JSON (JavaScript Object Notation):</strong> Đây là ngôn ngữ tiêu chuẩn mà các Server hiện đại trên toàn thế giới dùng để nói chuyện với nhau. Khi bạn cầm điện thoại nhắn chữ <code>/led_on</code> cho Bot, Server Telegram <strong>KHÔNG</strong> gửi cộc lốc mỗi chữ "/led_on" xuống mạch. Nó đóng gói thành một khối dữ liệu khổng lồ nhiều tầng như sau:
+            <li><strong>Cấu trúc JSON (JavaScript Object Notation):</strong> Đây là ngôn ngữ tiêu chuẩn của các Server toàn cầu. Khi bạn nhắn chữ <code>/led_on</code> cho Bot, Server Telegram <strong>KHÔNG</strong> gửi cộc lốc mỗi chữ đó xuống mạch. Nó đóng gói thành một khối dữ liệu nhiều tầng:
 <pre><code>{
   "update_id": 123456789,
   "message": {
@@ -329,17 +436,17 @@
     "text": "<span class="hl-yellow">/led_on</span>"
   }
 }</code></pre>
-                Thư viện <code>ArduinoJson</code> làm nhiệm vụ cực kỳ quan trọng là chui vào đống dữ liệu này, cắt gọt và trích xuất đúng 2 chỗ bôi vàng (Người gửi là ai? Gửi chữ gì?) để hệ thống C++ xử lý.
+                Thư viện <code>ArduinoJson</code> làm nhiệm vụ cực kỳ quan trọng là chui vào đống dữ liệu này, trích xuất đúng 2 chỗ bôi vàng (Ai gửi? Gửi lệnh gì?) để xử lý.
             </li>
-            <li><strong>WiFiClientSecure (Gánh nặng của Mã hóa HTTPS):</strong> Ở các mạng Local hoặc các giao thức cũ (MQTT Port 1883), bạn truyền dữ liệu Text trần (Plain text). Kẻ xấu xài chung mạng WiFi có thể dễ dàng dùng tool (như Wireshark) bắt gói tin và đọc được bạn đang nhắn gì cho Bot. Lớp thư viện <code>WiFiClientSecure</code> sẽ mã hóa toàn bộ nội dung. Tuy nhiên, cái giá phải trả của sự an toàn là quá trình mã hóa/giải mã RSA phức tạp này <strong>ngốn rất nhiều RAM (Heap Memory)</strong> và làm tốc độ xử lý của vi điều khiển ESP8266 chậm đi đáng kể.</li>
+            <li><strong>WiFiClientSecure (Gánh nặng của HTTPS):</strong> Giao tiếp qua Telegram là giao tiếp mã hóa. Lớp thư viện <code>WiFiClientSecure</code> sẽ mã hóa/giải mã toàn bộ nội dung (RSA/AES). Tuy nhiên, quá trình này <strong>ngốn rất nhiều RAM (Heap Memory)</strong> và làm tốc độ xử lý của vi điều khiển ESP8266 chậm đi đáng kể so với MQTT thông thường.</li>
         </ul>
     </div>
 
     <!-- 6. CHUẨN BỊ TRƯỚC GIỜ LAB -->
-    <h2 id="chuan-bi">6. Chuẩn bị trước giờ Lab (LƯU Ý THƯ VIỆN)</h2>
+    <h2 id="chuan-bi">🛠 6. Chuẩn bị trước giờ Lab (LƯU Ý THƯ VIỆN)</h2>
     <div class="warning-box callout">
-        <span class="callout-title">TỬ HUYỆT XUNG ĐỘT PHIÊN BẢN (VERSION MISMATCH)</span>
-        <p>Lỗi chiếm 90% thời gian Debug của sinh viên ở Lab này nằm ở thư viện <code>ArduinoJson</code>. Vui lòng đọc kỹ mục cài đặt bên dưới!</p>
+        <span class="callout-title">⚠️ ĐỀ PHÒNG XUNG ĐỘT PHIÊN BẢN (VERSION MISMATCH)</span>
+        <p>Phần lớn thời gian Debug của sinh viên ở Lab này nằm ở việc tải sai phiên bản thư viện <code>ArduinoJson</code>. Hãy đọc kỹ lưu ý cài đặt bên dưới!</p>
     </div>
     <table>
         <tr>
@@ -348,43 +455,42 @@
         </tr>
         <tr>
             <td><strong>Phần cứng Thiết bị</strong></td>
-            <td>Dọn dẹp Breadboard cho gọn: Lấy NodeMCU ESP8266, Cảm biến DHT11 (Chân Data cắm D5), và Bóng đèn LED rời cắm nối tiếp điện trở 220Ω (Chân Anode cắm D6). Rút bỏ LCD và Nút bấm cơ học.</td>
+            <td>Dọn dẹp Breadboard cho gọn: Lấy NodeMCU ESP8266, Cảm biến DHT11 (Chân Data cắm D5), và Bóng đèn LED rời cắm nối tiếp điện trở 220Ω (Chân Anode cắm D6). Rút bỏ LCD và Nút bấm.</td>
         </tr>
         <tr>
             <td><strong>Tài khoản & Dịch vụ</strong></td>
-            <td>Mở ứng dụng <strong>Telegram</strong> trên Smartphone hoặc Laptop. Đảm bảo có mạng Internet ổn định.</td>
+            <td>Mở ứng dụng <strong>Telegram</strong> trên Smartphone hoặc Laptop. Đảm bảo có mạng Internet.</td>
         </tr>
         <tr>
             <td><strong>Thư viện Cốt lõi<br>(ĐỌC KỸ TRÁNH LỖI)</strong></td>
             <td>
-                Mở Arduino IDE, vào <em>Tools > Manage Libraries</em>, <span class="hl-yellow">BẮT BUỘC CÀI ĐÚNG PHIÊN BẢN SAU</span>:<br>
-                1. Thư viện <strong>UniversalTelegramBot</strong> (Tác giả: Brian Lough) - Cài đặt phiên bản mới nhất.<br>
-                2. Thư viện <strong>ArduinoJson</strong> (Tác giả: Benoit Blanchon) - <span class="hl-yellow">BẮT BUỘC CHỌN VERSION 6.x.x (Ví dụ: 6.21.4) trong khung thả xuống Select Version</span>. <em>Tuyệt đối không được ấn nút Install mù quáng cài Version 7.x.x (Latest)</em>. Lý do: Thư viện Telegram chưa được tác giả cập nhật để tương thích với cơ chế cấp phát bộ nhớ mới của JSON v7. Cài v7 sẽ bị báo lỗi đỏ <code>DynamicJsonDocument does not name a type</code> khi bấm Compile!
+                Mở Arduino IDE, vào <em>Tools > Manage Libraries</em>, tìm và cài đặt:<br>
+                1. <strong>UniversalTelegramBot</strong> (Tác giả: Brian Lough) - Cài đặt phiên bản mới nhất.<br>
+                2. <strong>ArduinoJson</strong> (Tác giả: Benoit Blanchon) - <span class="hl-yellow">Khuyến nghị BẮT BUỘC CHỌN VERSION 6.x.x (Ví dụ: 6.21.4)</span>. <br>
+                <em>Lý do:</em> Thư viện Telegram <code>UniversalTelegramBot</code> thường được kiểm thử ổn định nhất với kiến trúc cấp phát bộ nhớ của JSON v6. Nếu bạn dùng bản mới nhất (v7.x.x), cấu trúc bộ nhớ đã thay đổi (bỏ <code>DynamicJsonDocument</code>), có thể gây lỗi đỏ khi Compile nếu thư viện Telegram chưa kịp cập nhật tương thích.
             </td>
         </tr>
     </table>
 
     <!-- 7. PHÂN TÍCH HỆ THỐNG -->
-    <h2 id="phan-tich-ht">7. Phân tích Kiến trúc Hệ thống & Luồng Dữ liệu</h2>
+    <h2 id="phan-tich-ht">🏗 7. Sơ đồ Kiến trúc & Luồng Dữ liệu</h2>
     <div class="section-card">
-        <p><strong>Mô hình Tuần tự Lệnh - Phản hồi (Request & Response Lifecycle):</strong></p>
-        <pre>
-1. APP TELEGRAM (Trên ĐT)   --[Gõ lệnh "/led_on"]--> MÁY CHỦ API TELEGRAM (Lưu tin nhắn vào Hộp thư Queue)
-
-2. NODEMCU (Hàm getUpdates) --[Gửi HTTPS Request Poll hỏi "Có tin gì không?"]--> MÁY CHỦ API
-
-3. MÁY CHỦ API              --[Gói tin nhắn vào Chuỗi JSON lớn trả về]--> NODEMCU
-
-4. NODEMCU (Hàm Parse)      --[Bóc JSON] -> [So sánh Chat ID] -> [Nhận diện lệnh /led_on] -> Bật Điện áp LED(D6)
-
-5. NODEMCU                  --[Gửi HTTPS Request /sendMessage: "Đã bật đèn"]--> MÁY CHỦ API
-
-6. MÁY CHỦ API              --[Đẩy Push Notification báo "Đã bật đèn"]--> APP TELEGRAM (Điện thoại kêu 'Ting')
-        </pre>
+        <p><strong>Mô hình Tuần tự Lệnh - Phản hồi (Polling Lifecycle):</strong></p>
+        
+        <div class="diagram-container">
+            <div class="diagram-box" style="border-color: #2196f3; color: #1565c0;">📱 Điện Thoại <span>Người dùng gõ lệnh<br>"/led_on"</span></div>
+            <div class="diagram-arrow" style="color: #2196f3;">➔</div>
+            <div class="diagram-box" style="border-color: #f44336; color: #c62828;">☁️ Telegram API <span>Lưu tin nhắn vào<br>Hộp thư Queue</span></div>
+            <div class="diagram-arrow" style="color: #4caf50;">➔</div>
+            <div class="diagram-box" style="border-color: #4caf50; color: #2e7d32;">📡 NodeMCU ESP8266 <span>Hỏi thăm (Poll) định kỳ<br>Tải JSON về bóc tách</span></div>
+            <div class="diagram-arrow" style="color: #4caf50;">➔</div>
+            <div class="diagram-box" style="border-color: #4caf50; color: #2e7d32;">💡 Đèn LED (D6) <span>Bật sáng theo lệnh</span></div>
+        </div>
+        <p style="text-align: center; color: var(--text-light); font-size: 0.9em; margin-top: 15px;"><em>Sau khi bật đèn, NodeMCU sẽ chủ động gửi một HTTPS Request khác lên Telegram API để nhắn lại câu "Đã bật đèn" về điện thoại của bạn.</em></p>
     </div>
 
     <!-- 8. SƠ ĐỒ KẾT NỐI -->
-    <h2 id="ket-noi">8. Phân tích Sơ đồ phần cứng</h2>
+    <h2 id="ket-noi">⚡ 8. Sơ đồ Đấu nối Phần cứng</h2>
     <div class="mentor-box callout">
         <span class="callout-title">Tối giản để Cô lập Sự cố Phần mềm</span>
         <p>Sơ đồ cực kỳ cơ bản. Nên sử dụng cụm LED cắm rời trên Breadboard thay vì nhìn con LED_BUILTIN nhỏ xíu trên bo mạch để quan sát độ trễ phản hồi mạng một cách trực quan nhất.</p>
@@ -395,10 +501,11 @@
     </div>
 
     <!-- 9. THAM SỐ CÁ NHÂN HÓA -->
-    <h2 id="tham-so">9. Các tham số Định danh Cần Cá nhân hóa (Tuyệt mật)</h2>
+    <h2 id="tham-so">🔑 9. Tham số Định danh (Bảo mật Cao)</h2>
     <div class="danger-box callout">
-        <span class="callout-title">Bot của bạn, Quyền lực của bạn!</span>
-        <p>Nếu bạn làm biếng copy y nguyên Bot Token hoặc Chat ID của bạn bè trong phòng thực hành, mạch ESP8266 của bạn sẽ phớt lờ mọi mệnh lệnh từ điện thoại của bạn, và ngoan ngoãn chớp đèn mỗi khi người bạn kia bấm nút.</p>
+        <span class="callout-title">Tuyệt đối BẢO MẬT Bot Token!</span>
+        <p>Không bao giờ để lộ Bot Token trong ảnh chụp màn hình báo cáo bài tập hoặc upload công khai lên Github. Bất kỳ ai có Token này đều có thể chiếm quyền điều khiển Bot của bạn. Nếu lỡ lộ, phải vào BotFather để "Revoke" (Thu hồi/Đổi Token mới) ngay lập tức.</p>
+        <p>Ngoài ra, nếu bạn copy nhầm Chat ID của người khác, mạch sẽ phớt lờ lệnh của bạn và cho rằng bạn là kẻ xâm nhập.</p>
     </div>
     <table>
         <tr>
@@ -408,97 +515,110 @@
         </tr>
         <tr>
             <td><code>BOT_TOKEN</code></td>
-            <td>Mở ứng dụng Telegram, tìm tài khoản <strong>@BotFather</strong> (Có dấu tích xanh official). Gõ chữ <code>/newbot</code>. Làm theo hướng dẫn trên màn hình để đặt tên. Xong việc, BotFather sẽ trả về 1 chuỗi ký tự HTTP API rất dài (Ví dụ: <code>123456789:ABC-DEF1234ghIkl-zyx57W2v1u123ew11</code>). Copy nguyên vẹn chuỗi đó.</td>
-            <td>Mạch khởi động được, lấy được giờ NTP, nhưng báo kết nối API thất bại. Mở Serial Monitor sẽ thấy máy chủ từ chối phục vụ và báo mã lỗi <code>Unauthorized</code> (Lỗi 401).</td>
+            <td>Mở Telegram, tìm <strong>@BotFather</strong> (Tích xanh). Gõ <code>/newbot</code>. Đặt tên và Username (phải kết thúc bằng chữ "bot"). Xong việc, copy dòng API Token màu đỏ (Ví dụ: <code>123456789:ABC-DEF...</code>).</td>
+            <td>Mạch lấy được giờ NTP, nhưng báo kết nối API thất bại. Serial Monitor báo máy chủ từ chối phục vụ (Lỗi 401 Unauthorized).</td>
         </tr>
         <tr>
             <td><code>CHAT_ID</code></td>
-            <td>Mở ô tìm kiếm Telegram tìm con bot <strong>@myidbot</strong>. Bấm Start, gõ lệnh <code>/getid</code>. Bot sẽ trả về mã số định danh đại diện cho nick cá nhân của bạn (Ví dụ: <code>1029384756</code>). Copy dãy số này.</td>
-            <td>Mạch nhận được tin nhắn từ điện thoại bạn, bóc tách JSON thành công, nhưng đọc thấy ID người gửi lạ hoắc không có trong Danh sách trắng (Whitelist) của Code nên mạch kích hoạt lá chắn bảo vệ. Nó sẽ nhắn tin từ chối phục vụ: <code>Xâm nhập trái phép</code>.</td>
+            <td>Tìm con bot <strong>@myidbot</strong> trên thanh tìm kiếm. Bấm Start, gõ <code>/getid</code>. Sao chép dãy số định danh cá nhân của bạn (Ví dụ: <code>1029384756</code>).</td>
+            <td>Mạch nhận được tin, bóc tách JSON thành công, nhưng đọc thấy ID người gửi lạ hoắc không nằm trong Danh sách trắng (Whitelist) nên sẽ cự tuyệt và báo: <code>Xâm nhập trái phép</code>.</td>
         </tr>
     </table>
 
     <!-- 10. QUY TRÌNH THỰC HÀNH TỪNG BƯỚC -->
-    <h2 id="quy-trinh">10. Quy trình Thực hành Từng bước</h2>
+    <h2 id="quy-trinh">🚀 10. Quy trình Thực hành Từng bước</h2>
     <div class="section-card">
         <h3><span class="step-number">1</span> Pha 1: Khởi tạo Bot Thực thể & Định danh Chủ nhân</h3>
-        <p><strong>Mục đích:</strong> Tạo hộp thư trên Đám mây của Telegram, lấy chìa khóa truy cập API (Token) và lấy Giấy tờ tùy thân của bạn (Chat ID).</p>
+        <p><strong>Mục đích:</strong> Tạo hộp thư trên Đám mây Telegram, lấy chìa khóa truy cập (Token) và Giấy tờ tùy thân (Chat ID).</p>
         <ol>
-            <li>Trong thanh tìm kiếm ứng dụng Telegram, gõ <code>BotFather</code> và click vào acc có dấu tích xanh.</li>
-            <li>Bấm nút <strong>START</strong> (hoặc tự gõ lệnh <code>/start</code>), sau đó gõ lệnh <code>/newbot</code> để xin cấp phép tạo Bot.</li>
-            <li>BotFather hỏi <strong>Tên hiển thị (Name)</strong>: Gõ tên tùy ý, ví dụ: <em>Trạm Thời Tiết Lab 5</em>.</li>
-            <li>BotFather hỏi <strong>Tên người dùng (Username)</strong>: Tên này phải là duy nhất trên toàn cầu, không được trùng với ai, và BẮT BUỘC phải kết thúc bằng chữ "bot" (Ví dụ: <code>ThanhTung_HUST_bot</code>).</li>
-            <li>Nếu thành công, BotFather sẽ chúc mừng và in ra một đoạn văn dài. Hãy chú ý dòng chữ màu đỏ dưới chữ <em>"Use this token to access the HTTP API"</em>. Quét khối Sao chép toàn bộ dòng <strong>API Token</strong> đó, dán tạm vào NotePad máy tính.</li>
-            <li>Tiếp tục lên thanh tìm kiếm Telegram, tìm con bot <code>@myidbot</code>. Bấm Start, gõ <code>/getid</code>. Sao chép dãy số ID cá nhân mà bot trả về, dán vào NotePad. Bạn đã có đủ Nguyên liệu!</li>
+            <li>Trong Telegram, gõ <code>BotFather</code> và click vào acc có dấu tích xanh.</li>
+            <li>Bấm <strong>START</strong>, gõ <code>/newbot</code>.</li>
+            <li><strong>Tên hiển thị (Name):</strong> Gõ tùy ý (Ví dụ: <em>Trạm Thời Tiết Phenikaa</em>).</li>
+            <li><strong>Tên người dùng (Username):</strong> Phải là duy nhất, KHÔNG trùng ai, và BẮT BUỘC kết thúc bằng "bot" (Ví dụ: <code>ThanhTung_IoT_bot</code>).</li>
+            <li>Copy toàn bộ dòng <strong>API Token</strong> cấp phát, dán tạm vào NotePad máy tính.</li>
+            <li>Tìm bot <code>@myidbot</code>, gõ <code>/getid</code>. Copy dãy số ID cá nhân dán vào NotePad.</li>
         </ol>
 
-        <h3><span class="step-number">2</span> Pha 2: Biên dịch & Bơm Firmware vào Não bộ (Upload)</h3>
-        <p><strong>Mục đích:</strong> Tích hợp giao thức HTTPS và khối logic xử lý phân tích chữ vào phần cứng vi điều khiển.</p>
+        <h3><span class="step-number">2</span> Pha 2: Biên dịch & Bơm Firmware (Upload)</h3>
+        <p><strong>Mục đích:</strong> Tích hợp giao thức HTTPS và khối logic xử lý phân tích chữ vào phần cứng.</p>
         <ol>
-            <li>Kiểm tra lại lần cuối: Mở <em>Tools > Manage Libraries</em>, tìm chữ ArduinoJson, đảm bảo nó đang báo chữ <code>INSTALLED</code> ở đúng phiên bản nhánh <strong>6.x.x</strong>.</li>
-            <li>Sao chép toàn bộ Mã nguồn chuẩn học thuật ở <strong>Phần 13</strong>, dán đè vào màn hình trống của Arduino IDE.</li>
-            <li><strong>Thử thách Code:</strong> Kéo lên đỉnh màn hình, tự tay xóa các rào chắn `<...>` và thay thế 4 tham số cấu hình: <code>ssid</code>, <code>password</code>, <code>BOT_TOKEN</code>, <code>CHAT_ID</code> bằng dữ liệu thực tế mà bạn vừa lấy ở Pha 1.</li>
-            <li>Kết nối cáp USB với NodeMCU, chọn đúng COM Port, nhấn biểu tượng <strong>Upload</strong>.</li>
-            <li>Vừa chạy xong % Upload, ngay lập tức dùng chuột Mở cửa sổ <strong>Serial Monitor</strong> (Baudrate 115200). Đợi và quan sát mạch trải qua 3 giai đoạn sống còn: Nối WiFi thành công -> Gọi NTP Server lấy giờ thành công -> Nạp chứng chỉ gốc và báo Ready!</li>
+            <li>Kiểm tra lại: Mở <em>Tools > Manage Libraries</em>, đảm bảo <code>ArduinoJson</code> đang ở nhánh phiên bản <strong>6.x.x</strong>.</li>
+            <li>Copy Mã nguồn chuẩn học thuật ở <strong>Phần 13</strong> vào IDE.</li>
+            <li><strong>Thử thách Code:</strong> Xóa các rào chắn `<...>` và điền 4 tham số: <code>ssid</code>, <code>password</code>, <code>BOT_TOKEN</code>, <code>CHAT_ID</code> bằng dữ liệu thực của bạn.</li>
+            <li>Cắm Board, Chọn COM Port, nhấn <strong>Upload</strong>.</li>
+            <li>Mở <strong>Serial Monitor</strong> (115200 baud). Quan sát mạch trải qua 3 giai đoạn: Nối WiFi <span class="inline-arrow">➔</span> Gọi NTP Server lấy giờ <span class="inline-arrow">➔</span> Nạp chứng chỉ gốc và báo Ready!</li>
         </ol>
 
-        <h3><span class="step-number">3</span> Pha 3: Nghiệm thu Command Parsing & Long-Polling</h3>
-        <p><strong>Mục đích:</strong> Tương tác trực tiếp bằng văn bản với Phần cứng và chứng minh độ bảo mật của hệ thống.</p>
+        <h3><span class="step-number">3</span> Pha 3: Nghiệm thu Command Parsing & Polling</h3>
+        <p><strong>Mục đích:</strong> Tương tác trực tiếp bằng văn bản với Phần cứng và chứng minh độ bảo mật.</p>
         <ol>
-            <li>Trên ô tìm kiếm Telegram điện thoại, gõ chính xác Username con Bot của bạn (VD: <code>@ThanhTung_HUST_bot</code>).</li>
-            <li>Nhấn nút <strong>START</strong> khổng lồ ở dưới cùng. (Hành động này thực chất là App tự động gửi lệnh text <code>/start</code> đi). Quan sát trên màn hình Serial Monitor PC nảy log: <em>">> Đang vào khuôn xử lý lệnh: /start"</em>.</li>
-            <li>Trên màn hình chat điện thoại sẽ hiện ra một cái Menu chào mừng tuyệt đẹp do C++ gửi về. Bạn hãy dùng tay tự gõ lệnh: <code>/led_on</code> và gửi đi.</li>
-            <li>Chờ 1-2 giây (Đây là độ trễ vật lý tất yếu do cơ chế Thăm dò Polling). Đèn LED trên Breadboard chớp sáng rực rỡ. Đồng thời Bot nhắn tin dội lại màn hình điện thoại: <em>"Đã BẬT công tắc Đèn thành công! 🟢"</em>. Quá đã!</li>
-            <li>Gõ tiếp lệnh đo đạc: <code>/readings</code>. Vi điều khiển sẽ lập tức chọc vào DHT11, rút dữ liệu, ghép chuỗi thành văn bản và trả về điện thoại một cái báo cáo Nhiệt độ/Độ ẩm chi tiết. Quá trình tích hợp API hoàn tất xuất sắc!</li>
+            <li>Trên ô tìm kiếm Telegram, gõ chính xác Username con Bot của bạn (VD: <code>@ThanhTung_IoT_bot</code>).</li>
+            <li>Nhấn nút <strong>START</strong>. Quan sát Serial Monitor nảy log: <em>">> Đang vào khuôn xử lý lệnh: /start"</em>.</li>
+            <li>Màn hình điện thoại sẽ hiện ra Menu chào mừng. Tự tay gõ lệnh: <code>/led_on</code> và gửi.</li>
+            <li>Chờ 1-2 giây (Độ trễ vật lý do cơ chế Polling). Đèn LED chớp sáng rực. Bot nhắn tin dội lại: <em>"Đã BẬT công tắc Đèn thành công! 🟢"</em>.</li>
+            <li>Gõ lệnh: <code>/readings</code>. Vi điều khiển sẽ chọc vào DHT11, rút dữ liệu, ghép chuỗi và trả về điện thoại báo cáo Nhiệt/Ẩm chi tiết.</li>
         </ol>
     </div>
 
     <!-- 11. HỎI ĐÁP TRƯỚC CODE -->
-    <h2 id="hoi-dap">11. ⚠️ BẮT BUỘC: VƯỢT ẢI CÂU HỎI TRƯỚC KHI XEM CODE</h2>
+    <h2 id="hoi-dap">⚠️ 11. Trạm Kiểm Tra Kiến Thức (Interactive Q&A)</h2>
     <div class="student-box callout">
         <span class="callout-title">Chứng minh Tư duy Cấu trúc Hệ thống trước Mentor:</span>
-        <p>Sinh viên phải trả lời lưu loát 5 câu hỏi cốt lõi này trước khi được phép mở khóa rào cản mã nguồn:</p>
-        <ol>
-            <li>Trong Lab 4, mạch chủ động đẩy dữ liệu liên tục lên Broker bằng MQTT. Nhưng trong Lab 5, mạch nhận tin nhắn từ Telegram bằng kỹ thuật <strong>Đẩy (Webhook/Push)</strong> trực tiếp từ Server xuống hay kỹ thuật <strong>Thăm dò (Polling/Pull)</strong> định kỳ? Bạn hãy phân tích lý do mạng lưới vì sao mạch ESP8266 ở nhà không thể nhận được Webhook chủ động từ Server Telegram?</li>
-            <li>Khối lệnh <code>if (chat_id != CHAT_ID)</code> ở đầu hàm xử lý có ý nghĩa bảo mật sống còn gì? Thử tưởng tượng nếu một gã lập trình viên ngáo ngơ quên viết khối lệnh kiểm tra này, chuyện tồi tệ gì sẽ xảy ra với các thiết bị điện trong nhà bạn nếu một hacker dò ra Username con Bot Telegram của bạn?</li>
-            <li>Hàm <code>configTime(0, 0, "pool.ntp.org");</code> đóng vai trò lên mạng lấy giờ quốc tế. Tại sao Vi điều khiển bắt buộc phải lấy giờ đồng hồ chuẩn xác thì mới có thể bắt tay liên lạc được với Máy chủ <code>api.telegram.org</code>? (Gợi ý: Trả lời về mối liên hệ chặt chẽ với vòng đời Chứng chỉ bảo mật HTTPS/SSL/TLS).</li>
-            <li>Các chuỗi văn bản như <code>/led_on</code>, <code>/readings</code> được gọi là các Lệnh điều khiển (Commands). Vi điều khiển sử dụng cấu trúc ngữ pháp vòng lặp/điều kiện nào trong ngôn ngữ C++ để Bóc tách (Parse) và Rẽ nhánh thực thi từng mệnh lệnh một cách rõ ràng, không bị chồng chéo?</li>
-            <li>Trải nghiệm thực tế về Độ trễ (Latency): Tại sao khi bạn bấm gửi lệnh trên App Telegram, mạch NodeMCU trên bàn thường phải mất khoảng 1 đến 2 giây "ngâm nghĩ" rồi mới bật đèn, chứ không phản hồi "chớp nhoáng" bằng một phần nghìn giây như các nút bấm vật lý gắn nối tiếp ở Lab 2?</li>
-        </ol>
+        <p>Sinh viên phải trả lời lưu loát các câu hỏi cốt lõi này trước khi được phép copy mã nguồn:</p>
+        
+        <details class="interactive-qa">
+            <summary>1. Tại sao mạch ESP8266 ở nhà lại dùng cơ chế "Thăm dò" (Polling) thay vì để Telegram chủ động ném tin xuống (Webhook)?</summary>
+            <div class="qa-hint"><strong>💡 Gợi ý tư duy:</strong> Do mạch ESP8266 nằm sau lớp bảo vệ của Router WiFi (NAT/Firewall) và không có IP tĩnh công cộng (Public IP). Máy chủ Telegram không biết địa chỉ chính xác để chủ động đẩy tin xuống (Push/Webhook). Do đó, mạch phải liên tục chủ động gọi lên hỏi (Pull/Polling).</div>
+        </details>
+
+        <details class="interactive-qa">
+            <summary>2. Khối lệnh <code>if (chat_id != CHAT_ID)</code> mang ý nghĩa bảo mật gì?</summary>
+            <div class="qa-hint"><strong>💡 Gợi ý tư duy:</strong> Đây là Danh sách trắng (Whitelist). Bất kỳ ai trên thế giới nếu biết tên Username Bot của bạn đều có thể chat với nó. Lệnh này giúp mạch kiểm tra xem ID người vừa gửi tin có trùng với ID của "Ông Chủ" không. Nếu sai, nó sẽ từ chối thực thi lệnh bật đèn để chống hack.</div>
+        </details>
+
+        <details class="interactive-qa">
+            <summary>3. Hàm <code>configTime("pool.ntp.org")</code> đóng vai trò gì trong giao tiếp HTTPS?</summary>
+            <div class="qa-hint"><strong>💡 Gợi ý tư duy:</strong> Vi điều khiển bắt buộc phải lấy giờ đồng hồ quốc tế chuẩn xác thì mới có thể bắt tay liên lạc được với Máy chủ <code>api.telegram.org</code>. Vì giao tiếp HTTPS cần kiểm tra hạn sử dụng của Chứng chỉ số (SSL/TLS Certificate). Nếu mạch hiển thị năm 1970, chứng chỉ sẽ bị coi là quá hạn và kết nối bị từ chối.</div>
+        </details>
+
+        <details class="interactive-qa">
+            <summary>4. Tại sao khi bạn bấm gửi lệnh trên App Telegram, mạch thường mất khoảng 1 giây mới bật đèn?</summary>
+            <div class="qa-hint"><strong>💡 Gợi ý tư duy:</strong> Độ trễ (Latency) này sinh ra do cơ chế Thăm dò (Polling). Trong mã nguồn, chúng ta thiết lập biến <code>botRequestDelay = 1000</code> (1 giây). Mạch chỉ hỏi thăm máy chủ mỗi 1 giây một lần. Kể cả bạn nhắn tin ngay lập tức, tin nhắn vẫn phải nằm chờ trên Server cho đến chu kỳ hỏi thăm tiếp theo của mạch.</div>
+        </details>
     </div>
 
-    <!-- 12. KHÔNG COPY CODE MÙ QUÁNG -->
-    <h2 id="canh-bao-code">12. CHỐNG HỌC VẸT: Bẫy Phiên Bản & Lỗ Hổng Bảo Mật</h2>
+    <!-- 12. CẢNH BÁO CODE MÙ QUÁNG -->
+    <h2 id="canh-bao-code">🛑 12. Chống Học Vẹt: Phiên bản & Lỗ hổng Bảo mật</h2>
     <div class="danger-box callout">
-        <span class="callout-title">Tại sao Code sao chép trên Google/Youtube về 99% thường xuyên bị Sập?</span>
-        <p><strong>1. Cạm bẫy tiến hóa của thư viện ArduinoJson v7:</strong> Bạn bí ý tưởng, tra cứu một bài báo hướng dẫn trên Web và được khuyên "Hãy tải cài thư viện ArduinoJson". Bạn cài ngay bản mới nhất trên cùng (Version 7). Bấm Compile, IDE lập tức văng một mớ thông báo lỗi đỏ chót: <code>'DynamicJsonDocument' does not name a type</code>. <br>
-        👉 <em>Nguyên lý Kỹ thuật:</em> Thư viện <code>UniversalTelegramBot</code> hiện hành được tác giả thiết kế phụ thuộc bám rễ chặt chẽ vào cấu trúc cấp phát bộ nhớ (Memory Allocation) của JSON v6. Bản v7 ra mắt đã tối ưu hóa và xóa bỏ hoàn toàn định nghĩa lệnh <code>DynamicJsonDocument</code>. Việc Sinh viên Copy code mù quáng mà không hiểu sự tương thích, tính kế thừa của <strong>Cây Thư viện (Dependencies Tree)</strong> là nguyên nhân chính gây lãng phí hàng giờ đồng hồ vô ích trong phòng Lab.</p>
+        <span class="callout-title">Tại sao Code chép trên mạng về thường xuyên bị Sập?</span>
+        <p><strong>1. Cạm bẫy tương thích thư viện JSON:</strong> Nếu bạn lỡ tay cập nhật <code>ArduinoJson</code> lên bản mới nhất (Version 7), IDE sẽ lập tức văng thông báo lỗi đỏ chót: <code>'DynamicJsonDocument' does not name a type</code>. <br>
+        <span class="inline-arrow">➔</span> <em>Bản chất Kỹ thuật:</em> Thư viện <code>UniversalTelegramBot</code> hiện hành được thiết kế bám rễ chặt chẽ vào cấu trúc cấp phát bộ nhớ của JSON v6. Bản v7 ra mắt đã tối ưu hóa và xóa bỏ cấu trúc cũ này. Việc Copy code mù quáng mà không hiểu sự tương thích, tính kế thừa của <strong>Cây Thư viện (Dependencies Tree)</strong> là nguyên nhân chính gây mất thời gian Debug.</p>
         
-        <p><strong>2. Hành vi Phớt lờ Chứng chỉ Bảo mật (Certificate Ignorance):</strong> Rất nhiều đoạn code "mì ăn liền" của các Youtuber tay ngang khuyên bạn chèn lệnh <code>client.setInsecure();</code> để yêu cầu Vi xử lý bỏ qua hoàn toàn việc thẩm định tính hợp pháp của chứng chỉ SSL. Làm vậy mạch sẽ boot rất nhanh, không mất công nối mạng lấy giờ NTP. Tuy nhiên, về mặt học thuật, đây là hành vi mở toang <strong>Lỗ hổng bảo mật chết người (Man-in-the-middle Attack)</strong>. Bất kỳ gã hacker nào đang bắt chung mạng WiFi quán cafe với mạch của bạn cũng có thể dễ dàng giả mạo máy chủ Telegram, đánh cắp Bot Token và toàn quyền điều khiển mạch. <br>
-        👉 <em>Tiêu chuẩn Học thuật:</em> Hãy giữ vững chuẩn mực thiết kế an toàn thông tin: Luôn sử dụng <code>client.setTrustAnchors(&cert);</code> kết hợp chặt chẽ với hàm lấy giờ NTP Server.</p>
+        <p><strong>2. Hành vi Phớt lờ Chứng chỉ Bảo mật (Certificate Ignorance):</strong> Rất nhiều đoạn code "mì ăn liền" khuyên bạn chèn lệnh <code>client.setInsecure();</code> để yêu cầu Vi xử lý bỏ qua việc thẩm định tính hợp pháp của chứng chỉ SSL. Mạch sẽ boot rất nhanh (không cần lấy giờ NTP).<br>
+        <span class="inline-arrow">➔</span> <em>Hậu quả:</em> Đây là hành vi mở toang <strong>Lỗ hổng bảo mật chết người (Man-in-the-middle Attack)</strong>. Hacker có thể giả mạo máy chủ Telegram, đánh cắp Bot Token và toàn quyền điều khiển mạch. Hãy giữ chuẩn mực thiết kế an toàn: Luôn sử dụng <code>client.setTrustAnchors(&cert);</code> kết hợp với NTP Server.</p>
     </div>
 
     <!-- 13. PHÂN TÍCH CODE -->
-    <h2 id="phan-tich-code">13. Phân tích Mã nguồn Chuẩn (HTTPS, Command Parsing & Polling)</h2>
+    <h2 id="phan-tich-code">💻 13. Phân tích Mã nguồn C++ (Mã nguồn Fail-safe)</h2>
     <div class="section-card">
-        <p>Mã nguồn dưới đây đã được tối ưu hóa kiến trúc Rẽ nhánh Lệnh (Command Parsing Structure) rất rõ ràng, giúp sinh viên có một cái Khung (Framework) vững chãi để dễ dàng mở rộng, cấy ghép thêm hàng chục tính năng mới về sau.</p>
-        <p><span class="placeholder">BẪY COPY CỦA MENTOR: Trong Khối 1, bạn buộc phải tư duy tự tay Xóa các cặp ngoặc nhọn `<...>` và Điền Thông tin Tuyệt mật cá nhân của bạn vào để Trình biên dịch C++ cho phép Compile!</span></p>
+        <p>Mã nguồn dưới đây đã được tối ưu hóa kiến trúc Rẽ nhánh Lệnh (Command Parsing Structure) rất rõ ràng bằng chuỗi <code>if - else if</code>, cung cấp một Khung (Framework) vững chãi để bạn dễ dàng cấy ghép thêm tính năng mới.</p>
+        <p><span class="placeholder">BẪY COPY: Trong Khối 1, bạn buộc phải tư duy tự tay Xóa các cặp ngoặc nhọn `<...>` và Điền Thông tin Cá nhân của bạn vào để Trình biên dịch C++ cho phép Compile!</span></p>
         
         <pre><code>#include &lt;ESP8266WiFi.h&gt;
 #include &lt;WiFiClientSecure.h&gt;
 #include &lt;UniversalTelegramBot.h&gt;
-#include &lt;ArduinoJson.h&gt; // CẢNH BÁO NHẮC LẠI: BẮT BUỘC PHẢI DÙNG BẢN V6.x.x
+#include &lt;ArduinoJson.h&gt; // NHẮC LẠI: KHUYẾN NGHỊ DÙNG BẢN V6.x.x
 #include "DHT.h"
 
 /* ======================================================================
    KHỐI 1: CẤU HÌNH THÔNG SỐ ĐỊNH DANH (TUYỆT MẬT - YÊU CẦU ĐỔI)
    ====================================================================== */
-const char* ssid = "<NHẬP_WIFI_NHÀ_BẠN_HOẶC_ĐIỆN_THOẠI_2.4G>";
-const char* password = "<NHẬP_MẬT_KHẨU>";
+const char* ssid = "&lt;NHẬP_WIFI_NHÀ_BẠN_HOẶC_ĐIỆN_THOẠI_2.4G&gt;";
+const char* password = "&lt;NHẬP_MẬT_KHẨU&gt;";
 
 // Lấy Dữ liệu từ BotFather và IDBot trên ứng dụng Telegram
-#define BOT_TOKEN "<NHẬP_TOKEN_DÀI_NGOẰNG_LẤY_TỪ_BOTFATHER_VÀO_ĐÂY>"  
-#define CHAT_ID  "<NHẬP_DÃY_SỐ_CHAT_ID_CỦA_BẠN_VÀO_ĐÂY>"                            
+#define BOT_TOKEN "&lt;NHẬP_TOKEN_DÀI_NGOẰNG_LẤY_TỪ_BOTFATHER_VÀO_ĐÂY&gt;"  
+#define CHAT_ID  "&lt;NHẬP_DÃY_SỐ_CHAT_ID_CỦA_BẠN_VÀO_ĐÂY&gt;"                            
 
 // Cấu hình Ánh xạ Chân cắm Thiết bị vật lý
 #define LED_PIN 12       // Chân GPIO12 (Lỗ D6) điều khiển bóng LED
@@ -506,13 +626,13 @@ const char* password = "<NHẬP_MẬT_KHẨU>";
 #define DHTTYPE DHT11
 DHT dht(DHTPIN, DHTTYPE);
 
-bool ledState = LOW;     // Biến nhớ lưu trạng thái logic của bóng đèn (LOW = Tắt do đấu xuôi)
+bool ledState = LOW;     // Biến nhớ lưu trạng thái logic của bóng đèn (LOW = Tắt)
 
 /* ======================================================================
    KHỐI 2: KHỞI TẠO BẢO MẬT SSL/TLS & TẠO ĐỐI TƯỢNG API BOT
    ====================================================================== */
 // Tải trước Chứng chỉ Gốc (Root Certificate) của máy chủ Telegram vào RAM ESP8266
-// Để so khớp xem máy chủ đang chat có phải hàng "Fake" không
+// Để so khớp xem máy chủ đang chat có phải hàng "Fake" hay không
 X509List cert(TELEGRAM_CERTIFICATE_ROOT); 
 
 // Khởi tạo đối tượng Client sử dụng Kênh Truyền tải Mã hóa Bảo mật HTTPS
@@ -522,7 +642,7 @@ WiFiClientSecure client;
 UniversalTelegramBot bot(BOT_TOKEN, client); 
 
 int botRequestDelay = 1000;         // Cài đặt Tần suất Thăm dò (Polling): 1000ms = 1 giây
-unsigned long lastTimeBotRan = 0;   // Dấu mốc lưu trữ thời gian phục vụ thuật toán Non-blocking
+unsigned long lastTimeBotRan = 0;   // Dấu mốc lưu trữ thời gian phục vụ đếm giờ Non-blocking
 
 /* ======================================================================
    KHỐI 3: KHỐI MODULE ĐỌC CẢM BIẾN VÀ NÉN DỮ LIỆU CHUỖI
@@ -533,7 +653,7 @@ String getReadings() {
 
   // Bẫy lỗi phần cứng để không gửi mảng rác (NaN) mù mắt lên ứng dụng Telegram
   if (isnan(temperature) || isnan(humidity)) {
-    return "⚠️ Lỗi Nghiêm trọng: Cảm biến DHT11 không phản hồi. Hãy kiểm tra lại dây cáp Data cắm ở chân D5!";
+    return "⚠️ Lỗi Nghiêm trọng: Cảm biến DHT11 không phản hồi. Hãy kiểm tra lại dây cáp!";
   }
 
   // Khâu chuỗi dữ liệu (String Concatenation) định dạng chuẩn văn bản
@@ -548,12 +668,12 @@ String getReadings() {
    Hàm này nhận vào tổng số tin nhắn đang kẹt trong Hộp thư
    ====================================================================== */
 void handleNewMessages(int numNewMessages) {
-  Serial.print(">> Phát hiện có [ ");
+  Serial.print("&gt;&gt; Phát hiện có [ ");
   Serial.print(numNewMessages);
-  Serial.println(" ] tin nhắn mới chưa đọc trong Queue.");
+  Serial.println(" ] tin nhắn mới chưa đọc.");
 
   // Vòng lặp duyệt qua bóc tách từng tin nhắn một trong cục JSON vừa tải về
-  for (int i = 0; i < numNewMessages; i++) {
+  for (int i = 0; i &lt; numNewMessages; i++) {
     
     // -------------------------------------------------------------
     // CHỐT CHẶN BẢO MẬT 1: LỌC DANH SÁCH TRẮNG ĐỊNH DANH (Security Whitelisting)
@@ -561,17 +681,17 @@ void handleNewMessages(int numNewMessages) {
     String chat_id = String(bot.messages[i].chat_id);
     
     if (chat_id != CHAT_ID) {
-      // Phản xạ Nhận diện Kẻ lạ mặt. Phản hồi cảnh cáo và bỏ qua tin nhắn này ngay lập tức.
-      bot.sendMessage(chat_id, "🚫 Xâm nhập trái phép! Hệ thống nhận diện bạn không có quyền điều khiển Trạm này.", "");
-      continue; // Lệnh Continue bắt vòng lặp nhảy cóc bỏ qua các mã bên dưới, xét tin nhắn tiếp theo
+      // Phản xạ Nhận diện Kẻ lạ mặt. Phản hồi cảnh cáo và bỏ qua tin nhắn này ngay.
+      bot.sendMessage(chat_id, "🚫 Xâm nhập trái phép! Hệ thống nhận diện bạn không có quyền.", "");
+      continue; // Lệnh continue ép vòng lặp nhảy cóc bỏ qua các mã bên dưới, xét tin tiếp theo
     }
 
     // -------------------------------------------------------------
     // CHỐT CHẶN BẢO MẬT 2: TRÍCH XUẤT NỘI DUNG VĂN BẢN LỆNH (TEXT)
     // -------------------------------------------------------------
     String text = bot.messages[i].text;
-    String from_name = bot.messages[i].from_name; // Bóc tách thêm tên hiển thị của tài khoản gửi
-    Serial.println(">> Đang vào khuôn xử lý lệnh: " + text);
+    String from_name = bot.messages[i].from_name; // Bóc tách thêm tên hiển thị
+    Serial.println("&gt;&gt; Đang xử lý lệnh: " + text);
 
     // -------------------------------------------------------------
     // TẦNG XỬ LÝ 3: CÂY PHÂN NHÁNH ĐIỀU KHIỂN RẼ LỆNH (IF - ELSE IF CHAIN)
@@ -580,11 +700,11 @@ void handleNewMessages(int numNewMessages) {
     if (text == "/start") {
       // Cú pháp \n dùng để ngắt xuống dòng cho đẹp
       String welcome = "Xin chào Kỹ sư " + from_name + ".\n";
-      welcome += "Hệ thống Trợ lý Cơ Điện Tử đã sẵn sàng. Vui lòng bấm chọn lệnh:\n\n";
+      welcome += "Hệ thống Trợ lý Cơ Điện Tử đã sẵn sàng. Lệnh điều khiển:\n\n";
       welcome += "💡 /led_on : Cấp điện áp bật đèn\n";
       welcome += "🔌 /led_off : Ngắt điện áp tắt đèn\n";
       welcome += "📊 /readings : Truy xuất số liệu DHT11 Live\n";
-      welcome += "🔍 /state : Kiểm tra trạng thái điện áp cổng D6 hiện tại";
+      welcome += "🔍 /state : Kiểm tra trạng thái điện áp cổng D6";
       
       // Gọi Hàm Gửi Tin nhắn Text trả lời về App điện thoại
       bot.sendMessage(chat_id, welcome, "");
@@ -612,14 +732,14 @@ void handleNewMessages(int numNewMessages) {
     }
     
     else if (text == "/readings") {
-      // Gọi Hàm Bọc Cảm biến (Module 3), lấy kết quả Text String và đẩy thẳng về API Telegram
+      // Gọi Hàm bọc cảm biến, lấy kết quả Text String đẩy thẳng về Telegram
       String readings = getReadings();
       bot.sendMessage(chat_id, readings, "");
     }
     
     else {
-      // Bẫy lỗi (Fallback) khi người dùng gõ tào lao nội dung rác không nằm trong hệ thống từ điển lệnh
-      bot.sendMessage(chat_id, "⚠️ Cú pháp không hợp lệ hoặc Lệnh chưa được lập trình. Vui lòng gõ /start để xem Menu điều khiển.", "");
+      // Bẫy lỗi (Fallback) khi người dùng gõ nội dung rác không nằm trong từ điển lệnh
+      bot.sendMessage(chat_id, "⚠️ Cú pháp không hợp lệ. Vui lòng gõ /start để xem Menu.", "");
     }
   }
 }
@@ -635,29 +755,29 @@ void setup() {
   digitalWrite(LED_PIN, ledState); // Ép đèn tắt khi mới khởi động hệ thống
 
   // THIẾT LẬP MẠNG WIFI
-  WiFi.mode(WIFI_STA); // Ép mạch chỉ làm trạm thu sóng (Client), không phát rác
+  WiFi.mode(WIFI_STA); // Ép mạch chỉ làm trạm thu sóng (Client)
   WiFi.begin(ssid, password);
-  Serial.print("Đang đàm phán kết nối băng thông WiFi");
+  Serial.print("Đang đàm phán kết nối WiFi");
   while (WiFi.status() != WL_CONNECTED) {
     delay(500); // Lệnh delay DUY NHẤT được phép xài hợp pháp nằm trong setup
     Serial.print(".");
   }
-  Serial.println("\n>> WiFi đã nối mạng. Cục Router cấp IP: " + WiFi.localIP().toString());
+  Serial.println("\n&gt;&gt; WiFi đã nối mạng. Router cấp IP: " + WiFi.localIP().toString());
 
   // ĐỒNG BỘ THỜI GIAN THỰC QUỐC TẾ (NTP Server)
-  // Bắt buộc phải có múi giờ chuẩn thì hàm xử lý Chứng chỉ mã hóa (SSL) mới chịu chạy
+  // Bắt buộc phải có múi giờ chuẩn thì hàm Chứng chỉ mã hóa (SSL) mới chịu chạy
   configTime(0, 0, "pool.ntp.org");
-  Serial.print("Đang đồng bộ Giờ Quốc Tế (NTP) để làm chứng cứ Thẩm định Mã hóa");
+  Serial.print("Đang đồng bộ Giờ Quốc Tế (NTP)");
   time_t now = time(nullptr);
   // Vòng lặp chờ đồng hồ trong mạch chạy vượt qua mốc ngày 1/1/1970
-  while (now < 24 * 3600) {
+  while (now &lt; 24 * 3600) {
     delay(500);
     Serial.print(".");
     now = time(nullptr);
   }
-  Serial.println("\n>> Cập nhật Giờ Chuẩn thành công. Mạch đã sẵn sàng chạy Bảo mật HTTPS.");
+  Serial.println("\n&gt;&gt; Cập nhật Giờ Chuẩn thành công. Sẵn sàng chạy Bảo mật HTTPS.");
 
-  // Ép đối tượng Client sử dụng bộ Chứng chỉ Gốc Root của Telegram để đối chiếu chống giả mạo Server
+  // Ép Client sử dụng bộ Chứng chỉ Gốc Root của Telegram để chống giả mạo Server
   client.setTrustAnchors(&cert);
 }
 
@@ -665,10 +785,10 @@ void setup() {
    6. VÒNG LẶP CHÍNH (Thuật toán Thăm dò Nhịp điệu - Long Polling)
    ====================================================================== */
 void loop() {
-  // Timer Non-Blocking: Chỉ khi nào trôi qua đủ 1000ms (1 giây) mới mở cổng chạy code bên trong
-  if (millis() > lastTimeBotRan + botRequestDelay) {
+  // Timer Non-Blocking: Chỉ khi nào trôi qua đủ 1000ms (1 giây) mới mở cổng chạy code
+  if (millis() &gt; lastTimeBotRan + botRequestDelay) {
     
-    // Gửi API Request HTTPS lên Máy chủ hỏi: "Cho tôi xin danh sách các tin nhắn gửi đến Bot của tôi"
+    // Gửi API Request HTTPS lên Máy chủ hỏi xem có tin nhắn mới không
     int numNewMessages = bot.getUpdates(bot.last_message_received + 1);
 
     // Vòng lặp Xử lý Vét cạn: Nếu có tin nhắn mới, nhét cục data đó vào hàm Phân tích Lệnh
@@ -685,96 +805,96 @@ void loop() {
     </div>
 
     <!-- 14. CHECKLIST -->
-    <h2 id="checklist">14. Checklist Nghiệm thu Mạng & Mạch</h2>
+    <h2 id="checklist">✅ 14. Checklist Nghiệm thu Mạng & Mạch</h2>
     <div class="section-card">
         <h3>A. Checklist Đảm bảo Môi trường Code & Dependency</h3>
-        <div class="checklist-item"><input type="checkbox"> 1. Đã bật bảng Library Manager, tìm và cài đặt chính xác Thư viện <code>ArduinoJson</code> nằm ở nhánh phiên bản <strong>6.x.x</strong> chưa? (Bản mới nhất v7.x.x sẽ chém văng thông báo lỗi đỏ biên dịch ngay lập tức).</div>
+        <div class="checklist-item"><input type="checkbox"> 1. Đã bật bảng Library Manager, kiểm tra Thư viện <code>ArduinoJson</code> nằm ở nhánh phiên bản được khuyến nghị (VD: <strong>6.x.x</strong>) chưa?</div>
         <div class="checklist-item"><input type="checkbox"> 2. Đã dùng các Bot quản lý nội bộ Telegram để trích xuất <code>BOT_TOKEN</code> và <code>CHAT_ID</code> tự dán đè vào mã nguồn C++ chưa?</div>
-        <div class="checklist-item"><input type="checkbox"> 3. Đã dùng mắt chim ưng soi kỹ lại chuỗi <code>BOT_TOKEN</code> sao chép xem có bị dính dư một dấu cách (space) tàng hình ở đầu hay đuôi chuỗi không?</div>
+        <div class="checklist-item"><input type="checkbox"> 3. Đã dùng mắt soi kỹ lại chuỗi <code>BOT_TOKEN</code> xem có bị dính dư một dấu cách (space) ẩn ở đầu hay đuôi chuỗi không?</div>
 
-        <h3>B. Checklist Vận hành Thực tế (Blackbox API Testing)</h3>
-        <div class="checklist-item"><input type="checkbox"> 1. <strong>Mạch khởi động Boot (Serial Monitor):</strong> In ra dải IP của WiFi cấp và xuất hiện dòng thông báo mang tính quyết định số phận: <code>>> Cập nhật Giờ Chuẩn thành công. Mạch đã sẵn sàng chạy Bảo mật HTTPS.</code></div>
-        <div class="checklist-item"><input type="checkbox"> 2. <strong>Khởi tạo Menu UI (Test Lệnh Định tuyến Start):</strong> Lên App gõ <code>/start</code> gửi vào cửa sổ chat. Bot nhúng lập tức phản hồi mượt mà một bảng Menu chào mừng có đính kèm chính xác Tên tài khoản hiển thị Telegram của bạn.</div>
-        <div class="checklist-item"><input type="checkbox"> 3. <strong>Kiểm thử Cơ cấu Chấp hành (Hardware Control Test):</strong> Gõ lệnh <code>/led_on</code>. Đèn LED vật lý màu đỏ/xanh trên rãnh breadboard bật sáng bừng lên đồng thời tích tắc với tin nhắn báo cáo chữ trả về.</div>
-        <div class="checklist-item"><input type="checkbox"> 4. <strong>Kiểm thử Mạng Đo lường (Telemetry API Test):</strong> Gõ lệnh <code>/readings</code>. Bot đẩy về một khung văn bản báo cáo có icon 📊 tuyệt đẹp chứa dữ liệu Nhiệt độ và Độ ẩm thực tế lấy sống từ cảm biến DHT11.</div>
-        <div class="checklist-item"><input type="checkbox"> 5. <strong>Kiểm định Tường lửa ID (Security Penetration Test):</strong> Nhờ một người bạn dùng chiếc điện thoại lạ, mở Telegram tìm kiếm cái tên con Bot của bạn và cố tình gửi lệnh <code>/led_on</code>. Hệ thống Bot <strong>BẮT BUỘC</strong> phải phản xạ trả lời lại câu: <code>🚫 Xâm nhập trái phép...</code> và bóng đèn vật lý trên bàn hoàn toàn không được phép có phản ứng điện áp.</div>
+        <h3 style="margin-top: 20px;">B. Checklist Vận hành Thực tế (Blackbox API Testing)</h3>
+        <div class="checklist-item"><input type="checkbox"> 1. <strong>Mạch khởi động Boot (Serial):</strong> In ra IP mạng và xuất hiện dòng thông báo quyết định: <code>>> Cập nhật Giờ Chuẩn thành công. Sẵn sàng chạy Bảo mật HTTPS.</code></div>
+        <div class="checklist-item"><input type="checkbox"> 2. <strong>Khởi tạo Menu UI:</strong> Lên App gõ lệnh <code>/start</code> gửi đi. Bot lập tức phản hồi mượt mà bảng Menu chào mừng đính kèm Tên tài khoản Telegram của bạn.</div>
+        <div class="checklist-item"><input type="checkbox"> 3. <strong>Kiểm thử Điều khiển Hardware:</strong> Gõ lệnh <code>/led_on</code>. Đèn LED vật lý bật sáng bừng đồng thời tích tắc với tin nhắn báo cáo chữ trả về.</div>
+        <div class="checklist-item"><input type="checkbox"> 4. <strong>Kiểm thử Telemetry API:</strong> Gõ lệnh <code>/readings</code>. Bot đẩy về một khung văn bản báo cáo có icon 📊 tuyệt đẹp chứa dữ liệu Nhiệt độ/Độ ẩm lấy từ DHT11.</div>
+        <div class="checklist-item"><input type="checkbox"> 5. <strong>Kiểm định Tường lửa ID (Penetration Test):</strong> Nhờ một người bạn dùng điện thoại lạ, tìm Username Bot của bạn và gửi lệnh <code>/led_on</code>. Hệ thống <strong>BẮT BUỘC</strong> phải phản xạ trả lời: <code>🚫 Xâm nhập trái phép...</code> và đèn trên bàn hoàn toàn không được chớp sáng.</div>
     </div>
 
     <!-- 15. DEBUG -->
-    <h2 id="debug">15. Debug và Xử lý sự cố Cấp cao (API & SSL/TLS)</h2>
-    <table class="debug-table">
+    <h2 id="debug">🛠 15. Debug và Xử lý sự cố Cấp cao (API & SSL/TLS)</h2>
+    <table>
         <tr>
             <th>Hiện tượng Hệ thống Suy sụp</th>
             <th>Căn nguyên Kỹ thuật Lõi (Root Cause)</th>
-            <th>Hướng dẫn Phẫu thuật Khắc phục (Resolution)</th>
+            <th>Hướng dẫn Khắc phục (Troubleshooting)</th>
         </tr>
         <tr>
-            <td>Bấm nút Upload Compile văng màn hình lỗi đỏ chót: <code>'DynamicJsonDocument' was not declared in this scope</code>. Code không chịu nạp.</td>
-            <td>Lỗi sụp đổ hệ sinh thái Thư viện (Dependency Version Error). Bạn đang cố xài bộ phân tích <code>ArduinoJson</code> phiên bản 7 mới nhất. Thư viện <code>UniversalTelegramBot</code> hiện hành đã lâu không được tác giả cập nhật bảo trì để tương thích với cấu trúc bộ nhớ mới này.</td>
-            <td>Quay ngược lại thanh menu <em>Tools > Manage Libraries</em>. Tìm chữ <code>ArduinoJson</code>. Kéo cuộn thanh danh sách thả xuống ở góc ô <em>Select version</em>, chọn bằng được một phiên bản bất kỳ bắt đầu bằng số 6 (Ví dụ <code>6.21.4</code>). Nhấn Install (cài đè giáng cấp) lại.</td>
+            <td>Bấm nút Upload văng lỗi đỏ chót: <code>'DynamicJsonDocument' was not declared in this scope</code>. Code không chịu nạp.</td>
+            <td>Lỗi sụp đổ hệ sinh thái Thư viện (Version Mismatch). Bạn đang cố xài bộ phân tích <code>ArduinoJson</code> phiên bản 7 mới nhất, có thể không tương thích với code mẫu hoặc thư viện Telegram.</td>
+            <td>Vào menu <em>Tools > Manage Libraries</em>. Tìm chữ <code>ArduinoJson</code>. Trong ô <em>Select version</em>, chọn một phiên bản nhánh 6 (Ví dụ <code>6.21.4</code>). Nhấn Install cài đè lại.</td>
         </tr>
         <tr>
-            <td>Gửi lệnh chat qua App Telegram liên tục nhưng <strong>Bot câm lặng như tờ, đèn không đổi, Serial Monitor cũng không thèm nảy chữ "Phát hiện tin nhắn mới"</strong>.</td>
-            <td>Giao tiếp cầu HTTPS sụp đổ do API Auth Fail (Sai mã Token), hoặc rớt cáp mạng, hoặc nghiêm trọng nhất là quá trình bắt tay bảo mật SSL thất bại do sai múi giờ NTP (Fail TLS handshake).</td>
-            <td>Mở Serial kiểm tra quá trình Boot có bị đứng khựng lại ở khâu lấy giờ NTP không. Soát lại từng ký tự Token (Coi chừng dư khoảng trắng). Thử phát cục 4G cá nhân vì một số Wifi Trường học/Công ty có chặn thiết bị lạ cài cắm gói tin mã hóa ra ngoài. Nếu lâm vào đường cùng, hãy thử đánh cược rủi ro khai báo tạm lệnh <code>client.setInsecure();</code> ở góc cuối hàm <code>setup()</code> để kiểm chứng xem lỗi chính xác là do mất mạng hay do đụng chứng chỉ.</td>
+            <td>Gửi lệnh chat qua App liên tục nhưng <strong>Bot câm lặng như tờ, đèn không đổi, Serial cũng không nảy chữ "Phát hiện tin nhắn"</strong>.</td>
+            <td>Giao tiếp HTTPS sụp đổ do API Auth Fail (Sai Token), rớt mạng, hoặc bắt tay bảo mật SSL thất bại do sai múi giờ NTP.</td>
+            <td>Mở Serial kiểm tra quá trình Boot có bị đứng khựng lại ở khâu lấy giờ NTP không. Soát lại từng ký tự Token (Coi chừng dư khoảng trắng). Thử phát cục 4G cá nhân nếu WiFi trường chặn cổng HTTPS đặc thù.</td>
         </tr>
         <tr>
-            <td>Bot nhận được lệnh ngon lành, Serial Monitor in rõ dòng "Đang xử lý lệnh...", nhưng <strong>trên màn hình điện thoại của bạn lại nhận được câu chửi "Xâm nhập trái phép..."</strong>.</td>
-            <td>Mã chuỗi <code>CHAT_ID</code> mà bạn đang gõ cứng trong C++ bị lệch số (Mismatch) so với mã ID tài khoản thực tế của cái điện thoại Telegram bạn đang cầm bấm. Hệ thống Nhúng đang bảo vệ chính nó trước ông chủ của nó.</td>
-            <td>Khởi động lại công cụ tìm kiếm <code>@myidbot</code> để trích xuất lại số ID chính chủ lần nữa. Soi lại bằng kính lúp xem lúc dán code có copy dư một dấu cách trắng ẩn, hoặc lỡ tay copy nhầm nguyên cái dòng chứa cả chữ tiếng Anh không. Dán ID mới bằng Số chuẩn vào code và nạp lại.</td>
+            <td>Bot nhận lệnh ngon lành, Serial in rõ "Đang xử lý lệnh...", nhưng <strong>trên điện thoại bạn lại nhận câu chửi "Xâm nhập trái phép..."</strong>.</td>
+            <td>Mã <code>CHAT_ID</code> trong C++ bị lệch (Mismatch) so với mã ID tài khoản thực tế của thiết bị bạn đang cầm bấm. Nhúng đang bảo vệ chính nó trước ông chủ của nó.</td>
+            <td>Chạy lại <code>@myidbot</code> để trích xuất số ID chính chủ lần nữa. Soi lại xem lúc dán code có lỡ tay copy nhầm dấu cách hay copy dính chữ tiếng Anh không.</td>
         </tr>
         <tr>
-            <td>Mạch báo lỗi văng Exception Error (Crash Reset Tự khởi động lại) liên tục khi bạn cố tình đùa giỡn gửi một bức Ảnh, Video hoặc File Sticker bự vào khung chat của Bot.</td>
-            <td>Tràn vỡ bộ nhớ RAM cấp phát (OOM - Out of Memory). Chuỗi văn bản mã hóa JSON sinh ra bởi Telegram để biểu diễn mô tả một file đa phương tiện là khổng lồ cực kỳ dài. Con chip ESP8266 RAM rất nhỏ, xử lý bóc tách nuốt không nổi cục Data này nên bị sập nhân Hệ điều hành RTOS.</td>
-            <td>Bản chất phần cứng Nhúng là vi điều khiển cực yếu chứ không phải CPU Máy tính. Tuyệt đối Kỷ luật: Không gửi tài liệu đa phương tiện rác ngoài các dòng lệnh văn bản Text ngắn gọn cho Bot điều khiển IoT, trừ khi bạn là cao thủ C++ biết viết các bộ đệm giới hạn bộ nhớ cao cấp.</td>
+            <td>Mạch báo lỗi văng Exception Error (Crash Reset) liên tục khi bạn cố tình gửi một Ảnh, Video hoặc File Sticker bự vào Bot.</td>
+            <td>Tràn vỡ bộ nhớ RAM (OOM - Out of Memory). Chuỗi văn bản JSON sinh ra để biểu diễn mô tả file đa phương tiện là khổng lồ. ESP8266 RAM rất nhỏ, nuốt không nổi cục Data này nên bị sập nhân RTOS.</td>
+            <td>Tuyệt đối Kỷ luật: Không gửi tài liệu đa phương tiện rác ngoài các dòng lệnh văn bản Text ngắn gọn cho Bot điều khiển IoT (trừ khi bạn tự nâng cấp thuật toán giới hạn buffer).</td>
         </tr>
     </table>
 
     <!-- 16. TỰ ĐÁNH GIÁ & MỞ RỘNG -->
-    <h2 id="danh-gia">16. Câu hỏi Tự đánh giá & Bài tập Thiết kế Mở rộng</h2>
+    <h2 id="danh-gia">🏆 16. Tự đánh giá & Bài tập Thiết kế Mở rộng</h2>
     <div class="section-card">
         <h3>Bài tập Phản biện Bảo mật & Kiến trúc luồng:</h3>
         <ol>
-            <li>Trong khối mã nguồn (Phần 13 - Khối 4), thuật toán phòng vệ danh sách trắng <code>if (chat_id != CHAT_ID)</code> được kiến trúc sư thiết kế ưu tiên đặt <strong>ngay lập tức ở đầu</strong> sau khi bóc tách ID, tức là nó đứng án ngữ trước cả cụm đoạn xử lý phân nhánh chữ lệnh (như kiểm tra <code>/led_on</code>). Tại sao thứ tự xếp lớp cấu trúc này lại cực kỳ tối ưu về mặt giảm tải Hiệu suất tính toán CPU (Performance) và xây dựng hàng rào Bảo vệ tầng sâu (Security Layer)?</li>
-            <li>Theo thiết kế mặc định, người dùng phải thụ động gõ lệnh <code>/readings</code> thì Bot mới chịu báo cáo nhiệt độ. Bây giờ, giả sử Giám đốc yêu cầu bạn biến Bot thành một "Trạm Cảnh Báo An Ninh Chủ Động": <em>Bot phải tự động gửi tin nhắn Push la ó chửi rủa vào điện thoại của Giám đốc</em> khi phát hiện phòng máy chủ quá nóng (Nhiệt độ > 35°C). Bằng Tư duy Lập trình, bạn sẽ thiết kế thuật toán gọi lấy mẫu nhiệt độ <code>dht.readTemperature()</code> và nhúng lệnh <code>bot.sendMessage()</code> vào khu vực tọa độ nào của bản đồ Code C++? (Gợi ý phân vùng: Nó phải nằm vất vưởng trong lòng hàm <code>handleNewMessages</code> hay phải được cấy vào khu vực hoạt động đa nhiệm vô tận của vòng <code>loop</code>?).</li>
+            <li>Trong thuật toán xử lý (Phần 13 - Khối 4), chốt chặn danh sách trắng <code>if (chat_id != CHAT_ID)</code> được đặt <strong>ưu tiên ngay lập tức ở đầu</strong>, trước cả cụm đoạn rẽ nhánh chữ lệnh (như kiểm tra <code>/led_on</code>). Tại sao thứ tự kiến trúc này lại tối ưu cực độ về mặt giảm tải Hiệu suất tính toán CPU (Performance) và xây dựng hàng rào Bảo vệ tầng sâu (Security Layer)?</li>
+            <li>Theo thiết kế mặc định, người dùng phải thụ động gõ lệnh <code>/readings</code> thì Bot mới báo nhiệt độ. Giả sử cần biến Bot thành "Trạm Cảnh Báo An Ninh Chủ Động": <em>Bot tự động nhắn tin Push la ó vào điện thoại</em> khi nhiệt độ vượt 35°C. Bạn sẽ thiết kế thuật toán lấy mẫu <code>dht.readTemperature()</code> và nhúng lệnh <code>bot.sendMessage()</code> vào khu vực nào của Code C++? (Gợi ý: Nó phải nằm ở vòng <code>loop()</code> chạy song song với cơ chế Thăm dò).</li>
         </ol>
 
-        <h3>Mini Tasks Chinh phục (Thực hành Logic Nâng cao tại chỗ):</h3>
+        <h3 style="margin-top: 25px;">Thử thách Phòng Lab (Thực hành Logic Nâng cao):</h3>
         <div class="student-box callout">
-            <span class="callout-title">Nhiệm vụ 1: Nhúng Trải nghiệm UX/UI (Render Biểu tượng Cảm xúc Tương tác)</span>
-            Lợi thế tuyệt đối của Bot API Telegram so với các App tự viết là nó hỗ trợ khả năng render hệ mã ký tự Unicode Emoji hiển thị trên điện thoại vô cùng xuất sắc. Hãy trổ tài lập trình viên, chỉnh sửa và nâng cấp hàm nội bộ <code>getReadings()</code> trong C++: Bạn hãy đặt thêm một cụm câu lệnh <code>if-else</code> để kiểm định giá trị cảm biến; <br>=> Nếu nhiệt độ phân tích > 32°C, hãy sử dụng chuỗi cộng ghép thêm một biểu tượng ngọn lửa cháy rực 🔥 vào đuôi biến nội dung `message`. <br>=> Nếu nhiệt độ thu được có vẻ mát mẻ (< 25°C), hãy ghép với biểu tượng bông tuyết đóng băng ❄️. <br>Sau khi xong, Upload mạch và tiến hành test gõ lệnh xem con Bot của bạn có "biết biểu lộ cảm xúc buồn vui" một cách sinh động không nhé.
+            <span class="callout-title">Nhiệm vụ 1: Nhúng Trải nghiệm UX/UI (Render Ký tự Emoji)</span>
+            Lợi thế tuyệt đối của Telegram Bot API là hỗ trợ render hệ mã Unicode Emoji hiển thị vô cùng xuất sắc. Hãy trổ tài chỉnh sửa hàm nội bộ <code>getReadings()</code>: <br>
+            👉 Thêm cụm lệnh <code>if-else</code> kiểm định biến nhiệt độ; <br>
+            <span class="inline-arrow">➔</span> Nếu nhiệt > 32°C, hãy cộng ghép thêm biểu tượng ngọn lửa 🔥 vào biến `message`. <br>
+            <span class="inline-arrow">➔</span> Nếu mát mẻ (< 25°C), hãy ghép với biểu tượng bông tuyết ❄️. <br>
+            Upload mạch và test gõ lệnh xem con Bot của bạn có "biết biểu lộ cảm xúc" sinh động theo thời tiết không nhé.
         </div>
-        <div class="student-box callout">
-            <span class="callout-title">Nhiệm vụ 2: Lập trình Cơ chế Xác thực 2 Lớp (Two-Factor Authorization PIN)</span>
-            Để tăng hàm lượng "chất xám" bảo mật hệ thống khi điều khiển thiết bị rủi ro cháy nổ. Yêu cầu bạn tiến hành mổ xẻ Sửa đổi đoạn mã phân nhánh của cây <code>/led_on</code>: <br>=> Khi hệ thống nhận được lệnh `/led_on` trần trụi bơ vơ, hệ thống tuyệt đối <strong>không</strong> bật điện cấp áp ra chân D6. Bot sẽ nhắn chửi trả lại cảnh cáo: <em>"Cảnh báo An ninh: Tác vụ cần cấp quyền cao độ. Vui lòng nhập mã PIN bảo mật 4 số đính kèm lệnh theo cú pháp dấu gạch dưới (Ví dụ chuẩn: /led_on_9999)"</em>. <br>=> <strong>Nhiệm vụ Coding:</strong> Hãy tìm đọc tài liệu và vận dụng tư duy cắt chuỗi (Hàm String Substring / indexOf) của ngôn ngữ lõi C++ để bóc tách cắt lấy cái vế thứ 2 của dòng lệnh text người dùng gõ. Kiểm tra xem vế cắt ra đó có trùng khớp mã số PIN bí mật (VD: 9999) bạn giấu trong code hay không, thì mới cho phép chân GPIO thực thi xuất điện mức HIGH.
+        
+        <div class="student-box callout" style="border-color: #f44336; background: #ffebee;">
+            <span class="callout-title" style="color: #c62828;">Nhiệm vụ 2: Lập trình Xác thực 2 Lớp (Two-Factor Auth PIN)</span>
+            Để tăng hàm lượng "chất xám" bảo mật khi điều khiển thiết bị rủi ro cháy nổ. Hãy mổ xẻ Sửa đổi mã phân nhánh của cây <code>/led_on</code>: <br>
+            <span class="inline-arrow">➔</span> Khi nhận lệnh `/led_on` trần trụi, hệ thống tuyệt đối <strong>không</strong> xuất điện. Bot chửi trả lại: <em>"Cảnh báo: Tác vụ cần quyền cao. Vui lòng nhập mã PIN 4 số đính kèm (VD: /led_on_9999)"</em>. <br>
+            👉 <strong>Nhiệm vụ Coding:</strong> Tìm đọc tài liệu và vận dụng tư duy cắt chuỗi (Hàm <code>String Substring</code> / <code>indexOf</code>) của C++ để bóc tách vế thứ 2 của dòng lệnh text. Kiểm tra xem vế cắt ra có khớp mã PIN bí mật (VD: 9999) bạn giấu trong code hay không, thì mới cấp điện mức HIGH.
         </div>
     </div>
 
     <!-- 17. MENTORING CHO GIẢNG VIÊN -->
-    <h2 id="mentor">17. Sổ tay Điều phối dành riêng cho Giảng viên / Mentor</h2>
+    <h2 id="mentor">👨‍🏫 17. Lời nhắn nhủ từ Mentor trước giờ thực chiến</h2>
     <div class="mentor-box callout">
-        <span class="callout-title">Kịch bản Điều phối Thực chiến tại Lab 5 (API Protocol & JSON Parsing)</span>
-        <ul>
-            <li><strong>Mở đầu Khai sáng (Đập vỡ Lăng kính P2P Mù Quáng):</strong> Rất nhiều sinh viên ngây thơ cầm điện thoại bấm bấm và nghĩ rằng App Telegram trên chiếc iPhone của các em đang "phóng sóng kết nối Bluetooth hoặc Wifi trực tiếp" vào con bo mạch chỏng chơ trên bàn. Mentor <strong>bắt buộc phải dùng búa đập vỡ lăng kính ảo tưởng này ngay phút đầu tiên</strong>. Hãy cầm phấn Vẽ lên bảng 3 hình khối hộp tĩnh: <code>[Điện thoại cá nhân] ---> [Máy chủ Server Khổng Lồ của Telegram trên Mạng] <--- [Vi điều khiển ESP]</code>. Nhấn mạnh bằng giọng đanh thép: Cả 2 cục phần cứng đắt tiền trên bàn của các em đều chỉ là những thân phận kẻ ký sinh (Client) thấp bé đi xin tài nguyên từ Cỗ máy Máy Chủ API của Telegram thông qua đường truyền cáp quang mạng cục bộ. Chúng không hề biết nhau là ai!</li>
-            <li><strong>Chốt chặn "Tử thần" ArduinoJson v7:</strong> Đừng bao giờ nhàn nhã ngồi chờ sinh viên xách mạch lên than vãn tại sao IDE báo lỗi compile đỏ lòm màn hình cấm nạp. Ngay tại khâu Cài đặt Thư viện, Mentor phải mở máy chiếu lớn của lớp, khoanh một vòng tròn đỏ bự vào cái Dropdown-list Version góc trái và yêu cầu cả lớp đồng thanh tuân thủ quy tắc thép: <strong>"Tuyệt đối Lớp chúng ta chỉ cài bản nhánh 6 chấm"</strong>. Sau đó, Mentor bỏ thêm 2 phút giải thích đây là một bài học đau đớn thực tế về khái niệm Quản trị Sự tương thích Phiên bản chéo (Dependencies Versioning Control) - Kỹ năng sống còn trong công nghệ phát triển phần mềm chuyên nghiệp.</li>
-            <li><strong>Màn Kịch Kiểm toán Bảo mật (Security Audit Roleplay):</strong> Mentor hãy đi một vòng chậm rãi giám sát các máy sinh viên, đặt 1 câu hỏi "bẫy" tư duy Mở rộng kiến trúc: <em>"Này chàng trai, bây giờ em và Bố của em đều muốn có quyền dùng acc Telegram cá nhân để chat mở cửa cuốn chung 1 hệ thống cổng nhà. Nhưng cái biến CHAT_ID trong code hiện tại chỉ chứa được 1 mã số. Em sẽ thay đổi thiết kế cấu trúc code này thế nào?"</em>. Yêu cầu sinh viên đó phải căng não nghĩ ra giải pháp nâng cấp câu lệnh điều kiện <code>if (chat_id != CHAT_ID)</code> đơn lẻ thành một thuật toán cao cấp hơn: Chạy Vòng lặp For duyệt qua một Mảng dữ liệu (Array) lưu danh sách hàng loạt các ID người thân hợp lệ (Array of Whitelisted IDs).</li>
-            <li><strong>Đánh giá Nghiệm thu Bằng Cửa Sau Phá Hoại (Hacking Penetration Test):</strong> Cuối giờ, để lấy được con điểm 10 tối đa, sinh viên phải vượt qua bài test "Chống Xâm Nhập" của Mentor. Mentor sẽ dùng App Telegram cá nhân trên máy của chính Mentor, nhập tìm kiếm cái Username con Bot của từng sinh viên và chủ động gửi lệnh tàn phá hệ thống <code>/led_on</code>. Nếu cái đèn của mạch sinh viên vẫn câm nín chịu trận và Serial Monitor báo chửi trả lại thành công, sinh viên nhận full điểm A. Trái lại, nếu đèn mạch xóe lên sáng rực nghe lời kẻ lạ, sinh viên bị đánh rớt tạch ngay lập tức vì thiết kế xây dựng hệ thống mạng IoT lủng bảo mật trầm trọng.</li>
+        <span class="callout-title">Những quy tắc sống còn khi làm việc với HTTP API:</span>
+        <ul style="margin-top: 10px;">
+            <li><strong>Chối bỏ Ảo giác Kết nối Trực tiếp:</strong> Rất nhiều sinh viên nghĩ rằng App Telegram đang phóng sóng thẳng vào cái bo mạch ESP8266. Không hề! Em và con Bot đều là những Client nhỏ bé kết nối vào Máy chủ API khổng lồ của Telegram. Mạch của em phải chủ động gõ cửa Server định kỳ (Polling) để hỏi xin thư. Nếu không hiểu kiến trúc này, em sẽ mãi mãi không biết cách gỡ lỗi khi rớt mạng.</li>
+            <li><strong>Tuyệt mật Chìa khóa (Bot Token):</strong> Trong Ngành IT, Token là sinh mệnh. Kẻ gian chỉ cần lấy được Token của em là có thể gửi lệnh điều khiển mọi bóng đèn, rơ-le, động cơ nối vào trạm IoT của em. Tuyệt đối không chụp ảnh màn hình có chứa dòng code Token để nộp báo cáo hay khoe lên Facebook. Bảo mật là ý thức hàng đầu của một Kỹ sư hệ thống.</li>
+            <li><strong>Lưu tâm Cây Phiên bản (Dependency Versioning):</strong> Lập trình phần cứng không giống lập trình Web, nó phụ thuộc rất lớn vào phiên bản thư viện C++. Lời khuyên của Mentor là: Hãy ưu tiên sử dụng phiên bản <code>ArduinoJson</code> đã được cộng đồng kiểm chứng ổn định (6.x.x). Sự háo hức nâng cấp lên bản mới nhất (Latest) luôn đi kèm rủi ro sụp đổ hệ sinh thái biên dịch nếu em chưa nắm vững kỹ năng đọc lỗi và vá lõi bộ nhớ.</li>
+            <li><strong>Vượt Ải Kiểm toán Bảo mật (Penetration Test):</strong> Để lấy điểm A Lab này, hệ thống của em phải chịu đựng được sự phá hoại từ ngoài. Mentor sẽ thử tìm Username Bot của em và gửi lệnh tàn phá <code>/led_on</code>. Nếu đèn trên bàn em vẫn sáng rực nghe lời người lạ, hệ thống của em bị đánh rớt vì lủng bảo mật. Ngược lại, nếu Bot của em bật khiên từ chối <em>"Xâm nhập trái phép"</em>, em đã thành công triển khai hàng rào Danh sách trắng (Whitelist) xuất sắc!</li>
         </ul>
     </div>
 
-    <hr style="margin-top:40px; border-top: 1px solid #ccc;">
-
-    <div class="note-box callout">
-        <span class="callout-title">Nhật ký Biên tập Học thuật (Phản hồi ngược cho Tác giả Giáo trình Gốc)</span>
-        <p><strong>Báo cáo Nâng cấp Cấu trúc Kiến thức Hệ thống (Lab_5_Telegram_Bot.pdf):</strong></p>
-        <p>- <strong>Can thiệp Khẩn cấp Lỗi Version Library (Critical Dependency Patch):</strong> Cuốn Sách PDF gốc hướng dẫn sinh viên tải cài đặt bộ thư viện lõi bóc tách <code>ArduinoJson</code> (Trang 4) bằng việc đính kèm ảnh chụp màn hình phiên bản <code>6.19.4</code>. Tuy nhiên, hành vi phản xạ tâm lý tự nhiên của sinh viên là luôn vô thức nhấn thẳng vào nút "Install" mặc định (hiện tại IDE đã push lên Version 7.x làm bản Latest). Cần lưu ý, Kiến trúc cấp phát của V7 đã xóa bỏ hoàn toàn định nghĩa con trỏ cấp phát động <code>DynamicJsonDocument</code>, hệ lụy kéo theo khiến mã nguồn biên dịch mượn của <code>UniversalTelegramBot</code> sụp đổ diện rộng. Bản tài liệu HTML chuẩn hóa này đã phải cắm dày đặc các trạm cảnh báo Đỏ khẩn cấp về "Dependencies Trap" để cứu rớt hàng giờ đồng hồ rà soát Debug điên cuồng của giảng viên trên lớp.<br>
-        - <strong>Bổ khuyết Lỗ hổng Lý thuyết Kiến trúc HTTPS & Hạn chứng chỉ Đồng bộ:</strong> Giáo trình gốc cung cấp một đoạn mã nguồn khô khốc chứa lệnh <code>configTime</code> và <code>client.setTrustAnchors</code> nhưng tuyệt nhiên không hề đính kèm một dòng diễn giải chức năng thuật toán. Sinh viên ấn nạp code thành công rực rỡ nhưng bản chất là học vẹt tăm tối. Bản nâng cấp HTML này đã phẫu thuật mổ xẻ nguyên lý sâu xa: Giao tiếp HTTPS bắt buộc đòi hỏi Mạch nhúng (thiết bị không hề được gắn cục pin CMOS duy trì đồng hồ) phải lên mạng kết nối máy chủ NTP để bù đắp sai số bộ đếm thời gian, dùng làm tham số thời điểm chứng minh hạn sử dụng của chứng chỉ số mã hóa SSL/TLS với Server Telegram bảo mật.<br>
-        - <strong>Tái kiến trúc Khối Parse Lệnh Rẽ Nhánh (Code Logical Refactoring):</strong> Mã nguồn C++ thô trong bản PDF gốc dồn dập nhồi nhét các nhánh bắt lệnh bằng các chuỗi cộng gộp logic <code>if</code> rất khó đọc hiểu. Ở phiên bản Chuẩn hóa này, khối đầu não điều khiển trung tâm <code>handleNewMessages()</code> đã được đập phẳng thiết kế ra thành một chuỗi cây <code>if - else if - else</code> tường minh, rõ rệt mạch lạc. Sự điều chỉnh này cung cấp một bộ khung xương (Framework) chuẩn module hóa, cho phép sinh viên tự do cấy ghép sáng tạo mở rộng không giới hạn số lượng các lệnh mới vào não bộ của Bot mà không sợ làm rối luồng biến cũ của hệ thống.</p>
+    <!-- FOOTER BẢN QUYỀN TRƯỜNG -->
+    <div class="footer">
+        <p class="highlight">Bản quyền nội dung thuộc về Khoa Điện - Điện Tử, Trường Kỹ Thuật Phenikaa, Đại Học Phenikaa.</p>
+        <p>Giảng viên biên soạn & Thiết kế kỹ thuật: <strong>ThS. Đinh Văn Nam</strong></p>
+        <p style="font-size: 0.8em; margin-top: 15px; opacity: 0.8;">Tài liệu lưu hành nội bộ phục vụ đào tạo hệ sinh thái Embedded/IoT.</p>
     </div>
-
-    <p style="text-align:center; color: #888; font-size: 0.9em; margin-top: 30px;">
-        <em>Tài liệu được Chuẩn hóa Cấu trúc Kiến trúc Nhúng theo định hướng Triết lý Kỹ Sư Hệ Thống (Mentor-Guided). Chinh phục thành công các khái niệm xương sống về Polling API và thuật toán Parse cắt chuỗi JSON ở Lab 5 là một hành trang hoàn hảo mở lối để bạn tự tin tự tay vận hành xây dựng một HTTP Web Server cục bộ tại Lab 6 tiếp theo.</em>
-    </p>
 
 </div>
 
